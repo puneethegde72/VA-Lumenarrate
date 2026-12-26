@@ -1,0 +1,121 @@
+---
+name: lumenarrate
+description: "Lumenarrate: make a narrated, animated video from a script or topic, on this Mac. Use when asked to create, generate, build, render or preview a video, YouTube documentary, explainer, voiceover, narration, soundtrack or text-to-video, to add a voice or music to a video, to fix or re-record a line, or to join parts into one film."
+---
+
+# Lumenarrate
+
+Turns a script into a finished 1080p, 30 fps video: a natural offline voice, Metal animation, and synthesised music, all timed to the spoken sentences. Everything is driven by `~/.claude/skills/lumenarrate/lumen.py`, run inside a project folder. Nothing is uploaded.
+
+Mac with Apple silicon only: it uses Metal, AVFoundation and Apple's on-device speech recognition. Output is always 1920x1080.
+
+## How to work with the user
+
+These are the defaults. The user's current request wins over them.
+- **Stay inside the script.** Rewording is fine. Added facts are not. Label anything invented for the picture "Illustrative" or "Not to scale", and tell the user about it.
+- **No narration captions.** Short titles, labels and credits are fine.
+- **One part at a time**, in the script's order. Finish a part, share it, and ask before starting the next.
+- **The voice** is Chatterbox's built-in narrator. It is an AI voice and carries an inaudible watermark: leave that in, and never present it as a real person.
+- **Credit every borrowed picture** on screen while it shows.
+- **Credit Lumenarrate in every video that is published or shared**, on screen or in its description. The licence requires it. The line is: "Made with Lumenarrate by puneethegde72, github.com/puneethegde72/Video-Audio-generation". `join` prints it. Tell the user about it when you hand over the finished video.
+- You cannot hear the result. Say so, and give the user the times of lines to listen to.
+
+## Setup
+
+Needs the Xcode command line tools (`swiftc`). Check whether the voice engine (4.3 GB) is already there:
+
+```bash
+ls ~/Library/Application\ Support/Lumenarrate/engine/bin
+```
+
+If that lists `check mux pts stretch transcribe`, skip this. If not, ask the user before downloading 4.3 GB, then:
+
+```bash
+~/.claude/skills/lumenarrate/setup.sh download
+```
+
+## Make a video
+
+Start a project. The template is a working 33-second example, so every step below runs before you change anything.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py new my-video
+```
+
+```bash
+cd my-video
+```
+
+1. **Write `narration.txt`.** One `# Part N. Title` heading per part, one paragraph per line. Paragraph and sentence numbers (p/k) are how scenes find their timing:
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py list
+```
+
+2. **Start the voice in the background.** It takes about two minutes per minute of speech and retries unclear sentences itself. Put names it would misread in `say.txt` first.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py voice 1
+```
+
+3. **Meanwhile write `part1/scenes.swift` and `part1/music.swift`.** Look at `gallery.png` in the skill folder for the ready-made scenes, and read `REFERENCE.md` for how to use them. For part 2, copy those two files into a new `part2/` folder and rewrite them for its sentences. Then draw test frames and look at `part1/frames.png`:
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py timing 1
+```
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py frames 1
+```
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py frames 1 2.5 2/0/.5 2/1/.9
+```
+
+4. **Lay out the real voice.** This replaces the estimated timing, so draw frames again afterwards.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py fit 1
+```
+
+5. **Fix unclear sentences.** `retake` makes three versions and prints what was heard. Pick one with `use`, then `fit` again. New wording can follow the sentence number.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py retake 1 2/0
+```
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py use 1 2/0 1
+```
+
+6. **Render.** Makes `out/Part 01 - Title.mp4` and checks its words, frames and sound. Look at `part1/final.png` before sharing.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py render 1
+```
+
+7. **Join the parts** once all are rendered. The picture is not re-encoded, loudness is evened out, and chapter times are printed.
+
+```bash
+~/.claude/skills/lumenarrate/lumen.py join "My film"
+```
+
+A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. The film is about 150 MB a minute.
+
+## Gotchas
+
+- **Always look at the PNG.** A scene that compiles can still be black, clipped or overlapping. Labels crossing the lower third and objects touching the edges are the usual faults.
+- **Time everything with `A`, `B` and `mixT`**, never fixed seconds. The real voice is always faster or slower than the estimate.
+- **The transcriber drops zeros** from large numbers, so "640 million" may be heard as "6400000". The voice usually says it correctly, so give the user the time to listen to instead of re-recording again and again.
+- **Say "one billion three hundred million"**, not "1.3 billion": the decimal is easily misheard.
+- **A capital letter after a full stop starts a new sentence.** Write initials as `J.~Robert`: the `~` is spoken as a space.
+- **Only one narration job at a time.** Two at once swap memory and run slower than one. The driver refuses the second.
+- **`u.glow` is always centred on the screen.** Move an object off centre and its glow stays behind.
+- **Changing `narration.txt`** re-records only the sentences that changed. Run `voice` and `fit` again.
+
+## Troubleshooting
+
+- **`Swift errors ... part1/build/picture.swift`**: your code sits in the middle of that generated file. Fix it in `scenes.swift`.
+- **`There is no sentence 2/0 in this part`**: scenes or music copied from another part still name its sentences.
+- **`needs code under a line starting "//== FRAME"`**: a section marker is missing or misspelled.
+- **Swift reads `x=-1` as an unknown operator**: put spaces around it, `x = -1`.

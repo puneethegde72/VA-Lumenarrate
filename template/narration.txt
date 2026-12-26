@@ -1,0 +1,4 @@
+# Part 1. Why the sunset is red
+Sunlight looks white, but it is a mixture of every colour.
+When it meets the air, blue light is scattered far more strongly than red. That scattered blue light fills the sky.
+At sunset, the light crosses much more air to reach you. Most of the blue is lost along the way, and the red is what remains.

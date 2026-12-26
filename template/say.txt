@@ -1,0 +1,2 @@
+# Written = Spoken, one per line, for names and terms the voice would misread. Example:
+# LIGO = Lie-go
