@@ -17,7 +17,7 @@ These are the defaults. The user's current request wins over them.
 - **One part at a time**, in the script's order. Finish a part, share it, and ask before starting the next.
 - **The voice** is Chatterbox's built-in narrator. It is an AI voice and carries an inaudible watermark: leave that in, and never present it as a real person.
 - **Credit every borrowed picture** on screen while it shows.
-- **Credit Lumenarrate in every video that is published or shared**, on screen or in its description. The licence requires it. The line is: "Made with Lumenarrate by puneethegde72, github.com/puneethegde72/Video-Audio-generation". `join` prints it. Tell the user about it when you hand over the finished video.
+- **Credit Lumenarrate in every video that is published or shared**, on screen or in its description. The licence requires it. The line is: "Made with Lumenarrate by puneethegde72, github.com/puneethegde72/VA-Lumenarrate". `join` prints it. Tell the user about it when you hand over the finished video.
 - You cannot hear the result. Say so, and give the user the times of lines to listen to.
 
 ## Setup

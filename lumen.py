@@ -19,7 +19,7 @@ import say as T
 ENGINE = os.environ.get('LUMEN_ENGINE') or os.path.expanduser('~/Library/Application Support/Lumenarrate/engine')
 os.environ.update(LUMEN_ENGINE=ENGINE, PYTHONDONTWRITEBYTECODE='1'); PY = f'{ENGINE}/venv/bin/python'; BIN = f'{ENGINE}/bin'
 LEAD, TAIL = 5.5, 4.5
-CREDIT = 'Made with Lumenarrate by puneethegde72, github.com/puneethegde72/Video-Audio-generation'
+CREDIT = 'Made with Lumenarrate by puneethegde72, github.com/puneethegde72/VA-Lumenarrate'
 def die(s): sys.exit(s)
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)

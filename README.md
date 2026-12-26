@@ -14,7 +14,7 @@ A [Claude Code](https://claude.com/claude-code) skill that turns a script or top
 ## Install
 
 ```bash
-git clone https://github.com/puneethegde72/Video-Audio-generation.git ~/.claude/skills/lumenarrate
+git clone https://github.com/puneethegde72/VA-Lumenarrate.git ~/.claude/skills/lumenarrate
 ```
 
 ```bash
@@ -52,7 +52,7 @@ Free for anyone to use, change and share, including for paid work, on two condit
 
 1. **Credit it in your videos.** Any video made with Lumenarrate that you publish or share must show this line, on screen or in its description:
 
-   > Made with Lumenarrate by puneethegde72, github.com/puneethegde72/Video-Audio-generation
+   > Made with Lumenarrate by puneethegde72, github.com/puneethegde72/VA-Lumenarrate
 
 2. Keep the licence file with any copy of the code.
 
