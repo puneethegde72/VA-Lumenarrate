@@ -106,7 +106,7 @@ def main(a):
     if c == 'new':
         if not a: die('lumen.py new DIR')
         if os.path.exists(a[0]) and os.listdir(a[0]): die(f'{a[0]} is not empty')
-        shutil.copytree(f'{K}/template', a[0], dirs_exist_ok=True); print('started', a[0]); return
+        shutil.copytree(f'{K}/template', a[0], dirs_exist_ok=True); os.makedirs(f'{a[0]}/assets', exist_ok=True); print('started', a[0]); return
     if not os.path.exists(f'{BIN}/transcribe'): die(f'The voice engine is not set up. See Setup in {K}/SKILL.md')
     if not os.path.exists('narration.txt'): die('No narration.txt here. Run this inside a project folder, or start one with: lumen.py new DIR')
     if c == 'list':
