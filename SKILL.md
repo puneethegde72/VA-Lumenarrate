@@ -5,7 +5,7 @@ description: "Lumenarrate: make a narrated, animated video from a script or topi
 
 # Lumenarrate
 
-Turns a script into a finished 1080p, 30 fps video: a natural offline voice, Metal animation, and synthesised music, all timed to the spoken sentences. Everything is driven by `~/.claude/skills/lumenarrate/lumen.py`, run inside a project folder. Nothing is uploaded.
+Turns a script into a finished 1080p, 30 fps video: a natural offline voice, Metal animation, and synthesised music, all timed to the spoken sentences. Everything is driven by `python3 ~/.claude/skills/lumenarrate/lumen.py`, run inside a project folder. Nothing is uploaded.
 
 Mac with Apple silicon only: it uses Metal, AVFoundation and Apple's on-device speech recognition. Output is always 1920x1080.
 
@@ -31,7 +31,7 @@ ls ~/Library/Application\ Support/Lumenarrate/engine/bin
 If that lists `check mux pts stretch transcribe`, skip this. If not, ask the user before downloading 4.3 GB, then:
 
 ```bash
-~/.claude/skills/lumenarrate/setup.sh download
+bash ~/.claude/skills/lumenarrate/setup.sh download
 ```
 
 ## Make a video
@@ -39,7 +39,7 @@ If that lists `check mux pts stretch transcribe`, skip this. If not, ask the use
 Start a project. The template is a working 33-second example, so every step below runs before you change anything.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py new my-video
+python3 ~/.claude/skills/lumenarrate/lumen.py new my-video
 ```
 
 ```bash
@@ -49,55 +49,55 @@ cd my-video
 1. **Write `narration.txt`.** One `# Part N. Title` heading per part, one paragraph per line. Paragraph and sentence numbers (p/k) are how scenes find their timing:
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py list
+python3 ~/.claude/skills/lumenarrate/lumen.py list
 ```
 
 2. **Start the voice in the background.** It takes about two minutes per minute of speech and retries unclear sentences itself. Put names it would misread in `say.txt` first.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py voice 1
+python3 ~/.claude/skills/lumenarrate/lumen.py voice 1
 ```
 
 3. **Meanwhile write `part1/scenes.swift` and `part1/music.swift`.** Look at `gallery.png` in the skill folder for the ready-made scenes, and read `REFERENCE.md` for how to use them. For part 2, copy those two files into a new `part2/` folder and rewrite them for its sentences. Then draw test frames and look at `part1/frames.png`:
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py timing 1
+python3 ~/.claude/skills/lumenarrate/lumen.py timing 1
 ```
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py frames 1
+python3 ~/.claude/skills/lumenarrate/lumen.py frames 1
 ```
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py frames 1 2.5 2/0/.5 2/1/.9
+python3 ~/.claude/skills/lumenarrate/lumen.py frames 1 2.5 2/0/.5 2/1/.9
 ```
 
 4. **Lay out the real voice.** This replaces the estimated timing, so draw frames again afterwards.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py fit 1
+python3 ~/.claude/skills/lumenarrate/lumen.py fit 1
 ```
 
 5. **Fix unclear sentences.** `retake` makes three versions and prints what was heard. Pick one with `use`, then `fit` again. New wording can follow the sentence number.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py retake 1 2/0
+python3 ~/.claude/skills/lumenarrate/lumen.py retake 1 2/0
 ```
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py use 1 2/0 1
+python3 ~/.claude/skills/lumenarrate/lumen.py use 1 2/0 1
 ```
 
 6. **Render.** Makes `out/Part 01 - Title.mp4` and checks its words, frames and sound. Look at `part1/final.png` before sharing.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py render 1
+python3 ~/.claude/skills/lumenarrate/lumen.py render 1
 ```
 
 7. **Join the parts** once all are rendered. The picture is not re-encoded, loudness is evened out, and chapter times are printed.
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py join "My film"
+python3 ~/.claude/skills/lumenarrate/lumen.py join "My film"
 ```
 
 A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. The film is about 150 MB a minute.

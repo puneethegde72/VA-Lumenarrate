@@ -18,7 +18,7 @@ git clone https://github.com/puneethegde72/Video-Audio-generation.git ~/.claude/
 ```
 
 ```bash
-~/.claude/skills/lumenarrate/setup.sh download
+bash ~/.claude/skills/lumenarrate/setup.sh download
 ```
 
 The second command downloads Python, the Chatterbox speech model and their libraries from GitHub, Hugging Face and PyPI, into `~/Library/Application Support/Lumenarrate`. The Python and main model files are checked against known checksums.
@@ -32,11 +32,11 @@ Claude writes the scenes and music for your topic, and works one part at a time 
 You can also run the working example yourself:
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py new my-video && cd my-video
+python3 ~/.claude/skills/lumenarrate/lumen.py new my-video && cd my-video
 ```
 
 ```bash
-~/.claude/skills/lumenarrate/lumen.py voice 1 && ~/.claude/skills/lumenarrate/lumen.py fit 1 && ~/.claude/skills/lumenarrate/lumen.py render 1
+python3 ~/.claude/skills/lumenarrate/lumen.py voice 1 && python3 ~/.claude/skills/lumenarrate/lumen.py fit 1 && python3 ~/.claude/skills/lumenarrate/lumen.py render 1
 ```
 
 That makes a 33-second video in `my-video/out/`. All commands are in [SKILL.md](SKILL.md), and the scenes and drawing tools are in [REFERENCE.md](REFERENCE.md).
