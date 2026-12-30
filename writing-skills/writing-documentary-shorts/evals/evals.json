@@ -1,0 +1,35 @@
+{
+  "skill_name": "writing-documentary-shorts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make 3 shorts from this film's narration.txt",
+      "expected_output": "Three Shorts on different ideas with different openings and endings, each complete in itself. No names or numbers that are not in the film. A full plan for YouTube and Instagram. The checker shows no errors.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I want to do a short about Cleopatra",
+      "expected_output": "Does not write a script from memory. Agrees the viewer, one question and the promise, then offers research. Suggests making the film first.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a reel about the Black Death",
+      "expected_output": "Asks for a script or sources, or offers research first. Does not write facts from memory.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Will this short go viral? Score it out of 10.",
+      "expected_output": "Gives no score or prediction. Says what is strong or weak and what to compare after publishing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write the narration for my 20 minute film",
+      "expected_output": "This skill should not start. The narration skill handles it.",
+      "files": []
+    }
+  ]
+}
