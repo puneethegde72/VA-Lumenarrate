@@ -24,10 +24,11 @@ def main():
     conf = {}
     if c:
         with open(c, newline='', encoding='utf-8-sig') as h: conf = {r['id'].strip(): (r['confidence'] or '').strip() for r in csv.DictReader(h) if r.get('id')}
+        if not conf: err.append('claims.csv is empty, so no fact is supported yet')
     else: rev.append('no claims.csv found, so no fact could be checked')
     def claims(where, text, spoken=True):
         for i in ids(text):
-            if conf and i not in conf: err.append(f'{where}: {i} is not in claims.csv')
+            if c and i not in conf: err.append(f'{where}: {i} is not in claims.csv')
             elif spoken and conf.get(i) == 'unverified': err.append(f'{where}: {i} is unverified, so it cannot be used')
             elif conf.get(i) == 'unknown': rev.append(f'{where}: {i} is unknown. Use it only as something not known')
     t = re.sub(r'<!--.*?-->', '', open(o, encoding='utf-8').read(), flags=re.S)
