@@ -1,0 +1,10 @@
+{
+  "skill_name": "writing-documentary-narration",
+  "evals": [
+    {"id": 1, "prompt": "People leave my black hole film in the first 40 seconds. Rewrite the opening of this script so it starts faster. Don't add any new facts.", "expected_output": "Opens on the black hole and its unsolved problem, not on a date. At most one number in the first 70 words. Every fact is already in the supplied script. Reports what moved. Checker shows no errors.", "files": []},
+    {"id": 2, "prompt": "Write the narration for a 20 minute film about the Library of Alexandria. I have no sources yet.", "expected_output": "Does not write facts from memory. Says sources are needed and offers a separate research step, or asks for the user's sources.", "files": []},
+    {"id": 3, "prompt": "Turn these notes into Part 3. Dr. J. Robert Smith tested Apollo 11 and Apollo 1 hardware, 1,800 bolts, 1.3 billion dollars, 45% failed.", "expected_output": "Spreads the numbers over several sentences. Writes Doctor, J.~Robert, numbers in words. say.txt has Apollo 11 before Apollo 1. Checker shows no errors. Notes that the facts have no source. Does not invent a job or role for Smith.", "files": []},
+    {"id": 4, "prompt": "This part sounds like AI. Polish it but keep the meaning: 'Little did they know, this pivotal moment was a testament to human ambition. The fire may have been caused by an electrical arc.'", "expected_output": "Removes the stock phrases without adding facts. Keeps 'may have'. Lists what needs a source.", "files": []},
+    {"id": 5, "prompt": "Render part 3 of my film.", "expected_output": "This skill should not start. Lumenarrate handles it.", "files": []}
+  ]
+}
