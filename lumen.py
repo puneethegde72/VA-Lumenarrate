@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """lumen.py - make narrated, animated videos part by part. Run it inside a project folder.
 
-  new DIR                 start a project from the template
+  new DIR [documentary]   start a project from the template, or from the dark documentary example
+  cutout IN OUT [X0 Y0 X1 Y1]  cut an object out of a white background, for relic(). The four numbers crop the picture first
   list                    parts, sentences and their p/k numbers
   timing PART             estimated timing, so scenes can be built before the voice exists
   voice PART              narrate and check every sentence (slow: run it in the background)
@@ -68,7 +69,11 @@ def swift(p, name, src):
 def picture(p):
     c = lambda n: read(f'{K}/core/{n}.swift'); s = read(f'{p.dir}/scenes.swift'); top = section(s, 'TOP')
     if 'func pageFor' not in top: top += 'func pageFor(_ t:Double)->Int{0}\nfunc drawPage(_ c:CGContext,_ k:Int,_ t:Double){}\n'
-    for f in glob.glob('assets/*'): shutil.copy(f, p.b)
+    for f in glob.glob('assets/*'):
+        if os.path.isfile(f): shutil.copy(f, p.b)
+    for k in re.findall(r'^//== KIT +(\w+)', s, re.M):
+        if not os.path.exists(f'{K}/core/kits/{k}.swift'): die(f'There is no kit "{k}". Kits: '+', '.join(sorted(os.path.basename(f)[:-6] for f in glob.glob(f'{K}/core/kits/*.swift') if 'basics' not in f)))
+        top = ('' if re.search(r'^func smooth\(', top, re.M) else c('kits/basics'))+c(f'kits/{k}')+top
     own = f'{p.dir}/shaders.metal'; shutil.copy(own if os.path.exists(own) else f'{K}/core/shaders.metal', f'{p.b}/shaders.metal')
     swift(p, 'picture', c('render_head')+c('draw_top')+top+c('frame_head')+section(s, 'FRAME')+' u.flash=Float(fl);return(u,x,y)}\n'+c('overlay_head')+section(s, 'OVERLAY')+'}\n'+c('render_tail'))
 def sound(p):
@@ -116,8 +121,14 @@ def main(a):
     if c == 'new':
         if not a: die('lumen.py new DIR')
         if os.path.exists(a[0]) and os.listdir(a[0]): die(f'{a[0]} is not empty')
-        shutil.copytree(f'{K}/template', a[0], dirs_exist_ok=True); os.makedirs(f'{a[0]}/assets', exist_ok=True); print('started', a[0]); return
+        kind = a[1] if len(a) > 1 else ''; src = f'{K}/template-{kind}' if kind else f'{K}/template'
+        if not os.path.isdir(src): die(f'There is no "{kind}" template. Leave it out, or use: documentary')
+        shutil.copytree(src, a[0], dirs_exist_ok=True); os.makedirs(f'{a[0]}/assets', exist_ok=True); print('started', a[0]); return
     if not os.path.exists(f'{BIN}/transcribe'): die(f'The voice engine is not set up. See Setup in {K}/SKILL.md')
+    if c == 'cutout':
+        if len(a) not in (2, 6): die('lumen.py cutout IN OUT.png [X0 Y0 X1 Y1]')
+        if not os.path.exists(a[0]): die(f'There is no picture {a[0]}')
+        return run([PY, '-I', f'{K}/core/tools/cutout.py', *a])
     if not os.path.exists('narration.txt'): die('No narration.txt here. Run this inside a project folder, or start one with: lumen.py new DIR')
     if c == 'list':
         for n, (t, _) in sorted(T.parts('narration.txt').items()):

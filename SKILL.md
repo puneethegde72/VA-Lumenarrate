@@ -1,6 +1,6 @@
 ---
 name: lumenarrate
-description: "Lumenarrate: make a narrated, animated video from a script or topic, on this Mac. Use when asked to create, generate, build, render or preview a video, YouTube documentary, explainer, voiceover, narration, soundtrack or text-to-video, to add a voice or music to a video, to fix or re-record a line, or to join parts into one film."
+description: "Lumenarrate: make a narrated, animated video from a script or topic, on this Mac. Use when asked to create, generate, build, render or preview a video, YouTube documentary, explainer, voiceover, narration, soundtrack or text-to-video, to add a voice or music to a video, to fix or re-record a line, or to join parts into one film. Has two looks: standard (space and ideas) and a dark, cinematic documentary look (animals, fossils, mysteries, size comparisons)."
 ---
 
 # Lumenarrate
@@ -19,6 +19,23 @@ These are the defaults. The user's current request wins over them.
 - **Credit every borrowed picture** on screen while it shows.
 - **Credit Lumenarrate in every video that is published or shared**, on screen or in its description. The licence requires it. The line is: "Made with Lumenarrate by puneethegde72, github.com/puneethegde72/VA-Lumenarrate". `join` prints it. Tell the user about it when you hand over the finished video.
 - You cannot hear the result. Say so, and give the user the times of lines to listen to.
+
+## Choose the look
+
+| Look | Use it for | Start with | See |
+|---|---|---|---|
+| Standard | Space, physics, ideas, history told with objects | `lumen.py new DIR` | `gallery.png` |
+| Documentary | Animals, fossils, evidence, "how big was it?", mysteries | `lumen.py new DIR documentary` | `gallery-documentary.png` |
+
+If the user links a video or picture as the style they want, study it first and say which look is closer. Draw a few test frames for them before narrating. Both looks can be mixed in one film: the globe, stars and charts of the standard look sit well between documentary shots.
+
+What makes the documentary look work:
+- **A new shot about every 3 seconds**, faster in the first 15 seconds. Cut on the voice with `shot(a,b)`, with times from `A`, `B` and `mixT`.
+- **Dark pictures with one bright subject.** Start each shot with `night()` and finish with `edgeDark()`, then draw the words on top.
+- **Real evidence first.** One real photo of the bone, place or object is worth more than any drawing. Cut objects out with `cutout`, light them with `relic()`, fill the screen with `photo()`, and show `credit()` for as long as the picture shows.
+- **One big line at a time**, on the word that says it. Never over an eye, a face or the sun.
+- **Show doubt.** Mark an uncertain size with `rangeMark()` and write "Illustration" on drawn evidence.
+- **Vary the shots:** eye, body, scale, map, bone, landscape. Do not use the same subject twice in a row.
 
 ## Setup
 
@@ -114,9 +131,14 @@ A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. 
 - **`u.glow` is always centred on the screen.** Move an object off centre and its glow stays behind.
 - **Changing `narration.txt`** re-records only the sentences that changed. Run `voice` and `fit` again.
 
+- **`timing` replaces the real voice timing with an estimate.** After `fit`, do not run it. If you did, run `fit` again.
+- **Snakes cannot blink.** They have no eyelids. Check the small facts of any animal you draw.
+- **The kit's scaled bodies are slow to draw.** An 80-second film full of them took about 10 minutes to render. Do not render two films at once.
+
 ## Troubleshooting
 
 - **`Swift errors ... part1/build/picture.swift`**: your code sits in the middle of that generated file. Fix it in `scenes.swift`.
 - **`There is no sentence 2/0 in this part`**: scenes or music copied from another part still name its sentences.
+- **`There is no kit`**: the name after `//== KIT` in `scenes.swift` is misspelled. The kit is called `documentary`.
 - **`needs code under a line starting "//== FRAME"`**: a section marker is missing or misspelled.
 - **Swift reads `x=-1` as an unknown operator**: put spaces around it, `x = -1`.

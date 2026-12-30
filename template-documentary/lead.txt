@@ -1,0 +1,2 @@
+# Seconds before the first word of a part
+1 = 1.0
