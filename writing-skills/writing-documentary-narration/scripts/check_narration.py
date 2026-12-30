@@ -115,7 +115,9 @@ def main():
             left = say_text
             for m in re.finditer(YEAR, say_text):
                 before = say_text[:m.start()]
-                if not re.search(YEAR_WORDS, before) and not re.match(r'[,.?!;:]|\s*$', say_text[m.end():]) and before.strip():
+                after = say_text[m.end():]; opens = not before.strip() or re.search(r'[.?!]"?\s+$', before)
+                as_year = re.match(r'(?i)\s+(was|is|had|has|saw|began|brought|ended|started|would|came|turned|marked|changed|and|to|or)\b', after) if opens else re.search(YEAR_WORDS, before)
+                if not as_year and not re.match(r'[,.?!;:]|\s*$', after):
                     review.append((n, 'year or number', f'{m.group()} will be read as a year', text))
             left = re.sub(YEAR, '', left)
             for m in re.finditer(r'\d[\d,.:]*\d|\d', left):
