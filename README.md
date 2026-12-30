@@ -41,6 +41,26 @@ python3 ~/.claude/skills/lumenarrate/lumen.py voice 1 && python3 ~/.claude/skill
 
 That makes a 33-second video in `my-video/out/`. All commands are in [SKILL.md](SKILL.md), and the scenes and drawing tools are in [REFERENCE.md](REFERENCE.md).
 
+Part 1 of a new video starts speaking after one second. To change the wait for any part, edit `lead.txt` in the project folder. Projects made before this setting existed keep their timing.
+
+## Writing skills
+
+`writing-skills` holds three more Claude Code skills for science and history documentaries. Each hands its files to the next, and stops for your approval first.
+
+| Order | Skill | Makes |
+|---|---|---|
+| 1 | `researching-documentary-facts` | Checked facts with sources, and an image rights sheet |
+| 2 | `structuring-documentary-scripts` | A chapter outline, title options and three thumbnail ideas |
+| 3 | `writing-documentary-narration` | `narration.txt` and `say.txt`, ready for Lumenarrate |
+
+Install them next to Lumenarrate, then start a new Claude Code session. The command leaves any skill you already have under the same name as it is:
+
+```bash
+cp -Rn ~/.claude/skills/lumenarrate/writing-skills/* ~/.claude/skills/
+```
+
+The checkers use Python 3 and nothing else. The thumbnail checker also needs a Mac with the Xcode command line tools. The skills check format, links and quoted passages. They cannot judge whether a fact is true, so read the sources yourself.
+
 ## Limits
 
 - Output is always 1920x1080 at 30 fps.
