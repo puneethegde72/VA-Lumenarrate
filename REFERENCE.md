@@ -32,6 +32,26 @@ Coordinates: x from -1.78 to 1.78, y from -1 to 1, up is positive. All fields ar
 
 Keep x 120-1800 and y 140-260 clear for `lower()`, and put main visuals above y 300.
 
+## Documentary kit
+Put `//== KIT documentary` on a line of its own above `//== TOP`, and `begin(c,t)` first in OVERLAY. `gallery-documentary.png` shows each piece and `gallery-documentary.swift` holds the values that drew it. Colours are numbers such as `0xFFC46A`. Pixels are 1920x1080 with y up. `e` and `a` are strengths from 0 to 1.
+
+| Group | Functions |
+|---|---|
+| Shots | `shot(from,to){q in ...}` draws only between two times; `q` runs from 0 to 1. `view(zoom,x,y){...}` is the camera: move the zoom slowly with `q` |
+| Air | `night(top,bottom)`, `edgeDark(a)`, `mist(t,y,colour,a,seed)`, `dust(t,count,colour,a)`, `floorGrid(horizonY,colour,a,t)`, `whole(colour,a)` for fades, `add{...}` for light on light, `glowOval(x,y,rx,ry,colour,a)`, `lamp(x,y,radius)` |
+| Words | `shout("15 METRES",140,x,y,e,colour,spacing)`, `words2("only","27 BONES",y,e,colour)`, `credit("Photo: name, licence",e)`. `txt` and `lower` still work |
+| Real pictures | `relic(image,x,y,height,turn,sweep,e)` for a cutout, `photo(image,zoom,dx,dy)` to fill the screen |
+| Size | `ruler(x0,y0,pixelsPerMetre,metres)`, `rangeMark(xLow,xHigh,y,top,e)`, `person(x,y,height,colour,a)`, `profile(x,y,length,thickness,t)` |
+| Lines | `glowLine(path,colour,width,a)`, `smooth(points)`, `poly(points)`, `oval(x,y,rx,ry)`, `fill(path,colour,a)`, `stroke(path,colour,width,a)`. Add `false` after the points for an open line |
+| Snakes | `giant(spine,width,colours,scaleSize)` and `giantHead((x,y),angle,size,colours,t:t)`. `Spine(points)` is the way the body lies. `width` is half the thickness along the body, such as `{u in 200}`. Colours: `moonlit`, `dusk`, `boa`, or your own `Lit(...)`. `mirror:true` faces left, `tongue:flick(t,0)` moves the tongue |
+| Set pieces | `eyeOpens(o,size,colours)`, `coils(k,life,colours)`, `bones(spine,height,count,colour,a){u in lit}`, `vertebra(x,y,size)`, `swamp(t,slide)`, `drawers(columns,rows,t)`, `label("SPECIMEN","NAME",lettersShown)` |
+
+The end of a body stays hidden when it runs about 40 head units under the head: with a head at (1080,540) and size 8.7, end the spine near x 735.
+
+**Cutouts.** `lumen.py cutout photo.jpg assets/bone.png 35 812 292 1034` crops the picture (left, top, right, bottom), removes a white background and enlarges it. Then `let bone=loadCG("bone.png")` in TOP. Keep originals outside `assets`. Check the licence first: CC BY needs the author's name and "edited" on screen.
+
+The kit gives way if `scenes.swift` already defines the drawing basics, so it also works beside other drawing libraries.
+
 ## Pages and boards
 `y.wPg` shows a sheet of paper (`pgKind` 1) or a chalkboard (2). In TOP, define `pageFor(t)` to return the page number (0 = none) and `drawPage(c,k,t)` to draw it on a 1600x1600 canvas. Copy both from `gallery.swift`.
 
