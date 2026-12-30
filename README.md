@@ -45,13 +45,14 @@ Part 1 of a new video starts speaking after one second. To change the wait for a
 
 ## Writing skills
 
-`writing-skills` holds three more Claude Code skills for science and history documentaries. Each hands its files to the next, and stops for your approval first.
+`writing-skills` holds four more Claude Code skills for science and history documentaries. Each hands its files to the next, and stops for your approval first.
 
 | Order | Skill | Makes |
 |---|---|---|
 | 1 | `researching-documentary-facts` | Checked facts with sources, and an image rights sheet |
 | 2 | `structuring-documentary-scripts` | A chapter outline, title options and three thumbnail ideas |
 | 3 | `writing-documentary-narration` | `narration.txt` and `say.txt`, ready for Lumenarrate |
+| 4 | `writing-documentary-shorts` | Scripts and a publishing plan for YouTube Shorts and Instagram Reels, taken from a finished film |
 
 Install them next to Lumenarrate, then start a new Claude Code session. The command leaves any skill you already have under the same name as it is:
 
@@ -63,7 +64,7 @@ The checkers use Python 3 and nothing else. The thumbnail checker also needs a M
 
 ## Limits
 
-- Output is always 1920x1080 at 30 fps.
+- Output is always 1920x1080 at 30 fps. The Shorts skill writes scripts and plans. It does not make vertical video.
 - English narration, in one built-in voice.
 
 ## Licence
