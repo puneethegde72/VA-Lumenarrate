@@ -1,0 +1,2 @@
+# Part = seconds before its first spoken word. Parts not listed wait 5.5 seconds, which leaves room for a title.
+1 = 1.0

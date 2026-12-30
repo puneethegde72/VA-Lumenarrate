@@ -12,7 +12,7 @@ Three sections, each starting with its marker line: `//== TOP` (functions, image
 | `mixT(p,k,f)` | a point inside a sentence, f from 0 to 1. Use it to land a visual on a word |
 | `ss(a,b,x)`, `lin(a,b,x)` | smooth and straight ramps from 0 to 1 |
 
-Narration starts at 5.5 s, which leaves room for the title. The part ends 4.5 s after the last word.
+Narration starts at 5.5 s, which leaves room for a title, unless `lead.txt` in the project sets another time (`1 = 1.0` means Part 1 starts at 1 second). New projects start Part 1 at 1 second. There is then no room for a title before the voice: show it over the moving picture, timed with `A` and `B`, never before `A(0)`. The part ends 4.5 s after the last word.
 
 ## FRAME
 Coordinates: x from -1.78 to 1.78, y from -1 to 1, up is positive. All fields are `Float`. Everything defaults to off.

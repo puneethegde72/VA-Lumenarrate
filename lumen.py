@@ -21,6 +21,16 @@ os.environ.update(LUMEN_ENGINE=ENGINE, PYTHONDONTWRITEBYTECODE='1'); PY = f'{ENG
 LEAD, TAIL = 5.5, 4.5
 CREDIT = 'Made with Lumenarrate by puneethegde72, github.com/puneethegde72/VA-Lumenarrate'
 def die(s): sys.exit(s)
+def lead(n):
+    """Seconds before part n's first word: a 'part = seconds' line in lead.txt, else LEAD. Projects without lead.txt keep LEAD."""
+    if os.path.exists('lead.txt'):
+        for l in open('lead.txt', encoding='utf-8'):
+            m = re.match(r'\s*(\d+)\s*=\s*(\d+(?:\.\d+)?)\s*$', l.split('#')[0])
+            if m and int(m[1]) == n:
+                if float(m[2]) < .5: die('lead.txt: use 0.5 seconds or more, because the picture and sound need time to fade in')
+                return float(m[2])
+            if not m and l.split('#')[0].strip(): die(f'lead.txt: cannot read "{l.strip()}". Write lines such as: 1 = 1.0')
+    return LEAD
 def read(p): return open(p, encoding='utf-8').read()
 def write(p, s): os.makedirs(os.path.dirname(p) or '.', exist_ok=True); open(p, 'w', encoding='utf-8').write(s)
 def run(a, cwd=None, quiet=False):
@@ -36,7 +46,7 @@ def voice(script, *a, cwd=None):
 class Part:
     def __init__(s, n):
         if not os.path.exists('narration.txt'): die('No narration.txt here. Run this inside a project folder, or start one with: lumen.py new DIR')
-        s.n = int(n); P = T.parts('narration.txt')
+        s.n = int(n); s.lead = lead(s.n); P = T.parts('narration.txt')
         if s.n not in P: die(f'narration.txt has no "# Part {s.n}." heading. It has: {sorted(P)}')
         s.title = P[s.n][0]; s.dir = f'part{s.n}'; s.b = f'{s.dir}/build'; os.makedirs(s.b, exist_ok=True); s.say = T.load('say.txt'); s.sents = T.sentences('narration.txt', s.n)
         s.jobs = [dict(id=f'{p:02d}_{k}', text=T.spoken(t, s.say), seed=300+i) for i, (p, k, t) in enumerate(s.sents)]
@@ -64,7 +74,7 @@ def picture(p):
 def sound(p):
     c = lambda n: read(f'{K}/core/{n}.swift'); swift(p, 'music', c('audio_head')+read(f'{p.dir}/music.swift')+c('audio_synth')+c('audio_tail'))
 def timing(p):
-    t = LEAD; o = []; lp = None
+    t = p.lead; o = []; lp = None
     for a, k, s in p.sents:
         if lp is not None: t += 1.55 if a != lp else .62
         d = max(.8, len(s.split())/2.95); o.append(f'{a} {k} {t:.3f} {t+d:.3f}'); t += d; lp = a
@@ -124,7 +134,7 @@ def main(a):
     elif c == 'fit':
         miss = [j['id'] for j in p.jobs if not os.path.exists(f"{p.dir}/takes/{j['id']}.wav")]
         if miss: die(f'Not narrated yet: {miss}. Run: lumen.py voice {p.n}')
-        write(f'{p.b}/jobs.json', json.dumps(p.jobs)); voice('fit.py', 'jobs.json', '../takes', str(LEAD), str(TAIL), cwd=p.b); p.compare(f'{p.b}/voice.wav')
+        write(f'{p.b}/jobs.json', json.dumps(p.jobs)); voice('fit.py', 'jobs.json', '../takes', str(p.lead), str(TAIL), cwd=p.b); p.compare(f'{p.b}/voice.wav')
     elif c == 'frames': frames(p, a)
     elif c == 'render': render(p)
     else: die(__doc__)

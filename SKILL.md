@@ -104,6 +104,7 @@ A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. 
 
 ## Gotchas
 
+- **Part 1 of a new film speaks after 1 second,** set in `lead.txt`, so viewers are not kept waiting. Other parts wait 5.5 seconds. Older projects have no `lead.txt` and keep 5.5 everywhere. After changing it, run `fit` and `frames` again.
 - **Always look at the PNG.** A scene that compiles can still be black, clipped or overlapping. Labels crossing the lower third and objects touching the edges are the usual faults.
 - **Time everything with `A`, `B` and `mixT`**, never fixed seconds. The real voice is always faster or slower than the estimate.
 - **The transcriber drops zeros** from large numbers, so "640 million" may be heard as "6400000". The voice usually says it correctly, so give the user the time to listen to instead of re-recording again and again.

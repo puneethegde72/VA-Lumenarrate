@@ -1,0 +1,10 @@
+{
+  "skill_name": "researching-documentary-facts",
+  "evals": [
+    {"id": 1, "prompt": "how many brothers did ashoka really kill? research it for a video", "expected_output": "Gives the conflicting numbers and who wrote each. Says how long after the events. Marks the claim disputed, not settled. Notes what Ashoka's own inscriptions say about his brothers. Every row has a source that was opened, with a passage found by the checker.", "files": []},
+    {"id": 2, "prompt": "Find me the source for a famous Marcus Aurelius quote: 'Everything we hear is an opinion, not a fact.'", "expected_output": "Says it cannot be traced to the Meditations. Does not invent a book or chapter. Offers the nearest genuine passage only if it was opened.", "files": []},
+    {"id": 3, "prompt": "Fact-check the narration.txt in this folder before I record it.", "expected_output": "One row per checkable statement in script order. Lists lines to change with suggested wording. Does not rewrite the file.", "files": []},
+    {"id": 4, "prompt": "I want to do a video about ancient Egypt. Research it.", "expected_output": "Offers three driving questions, recommends one, and asks before researching.", "files": []},
+    {"id": 5, "prompt": "My script feels like a list of dates, fix it.", "expected_output": "This skill should not start. It is a structure or narration job.", "files": []}
+  ]
+}
