@@ -19,9 +19,21 @@ Turn a topic into checked facts, known disputes and usable pictures. A documenta
 
 ## What you need
 
-A topic, a question or a script to check. If the topic is broad, offer three driving questions, say which you would choose and why, and ask. A driving question is the one question the film answers. If the user has already given a clear question, start.
+A topic, a question or a script to check. If the topic is broad, offer three driving questions, say which you would choose and why, and ask. Use the test below to choose. A driving question is the one question the film answers. If the user has already given a clear question, start.
 
 Look for earlier work first: a `research/` folder, notes, saved sources, and a `channel/film_log.md`. Do not overwrite an existing file. Add to it, or use a new name.
+
+## Choosing between topics
+
+In a study of 25 space, history and mystery films with over a million views (January 2027), five kinds of question kept returning: what happened in the last minutes, is what we believe wrong, how extreme can it get, what would it do to you, and what is the complete set. That is a pattern among winners, not proof. Prefer the topic with more of these:
+- a question a stranger would ask, in words they already know
+- a person or object to open on, at one moment
+- something we know now that the people then did not, or a fact that breaks a common belief
+- real pictures or footage that the user may use. Look early, because this often decides how good the film can look
+- a close link to the user's best film so far. Several films in one subject help viewers find the next
+- an answer. An open mystery is fine if the film can say what the evidence shows
+
+Do not choose a topic because it can be made to sound shocking, or because there is a list to fill.
 
 ## Choose the size of the job
 
@@ -33,7 +45,7 @@ Look for earlier work first: a `research/` folder, notes, saved sources, and a `
 
 ## Steps
 
-1. **Write the brief.** The driving question, what is at stake, and what the viewer will know at the end. If the topic is one narrow event, note a wider framing too: a single event can run out of interested viewers. For demand, ask the user what YouTube Studio's Research tab shows. Do not guess at demand.
+1. **Write the brief.** The driving question, what is at stake, and what the viewer will know at the end. If the topic is one narrow event, note a wider framing too: a single event can run out of interested viewers. For demand, ask the user what YouTube Studio's Research tab shows, and which of their own films did best. Do not guess at demand.
 2. **Get oriented.** List the people, dates, places, terms and disputes. Encyclopedias are fine here.
 3. **Map the sources.** Read [references/source-rules.md](references/source-rules.md) for the ranking, how to question a source, and special cases.
 4. **Fill the claim log.** Start the files, then use one row per checkable statement. Open the source, find the passage, and copy a short piece of it exactly.
@@ -46,7 +58,7 @@ Look for earlier work first: a `research/` folder, notes, saved sources, and a `
 6. **Try to prove the story wrong.** Search for the strongest counter-argument, later corrections, and "[topic] myth". Log what you find, including what weakens the film.
 7. **Set the confidence and the wording,** using the table below.
 8. **Recheck from the source.** Go through numbers, dates, units, names and quotations again, reading the source first and your note second.
-9. **Fill the rights sheet** for each planned picture or clip, with [references/rights-rules.md](references/rights-rules.md).
+9. **Fill the rights sheet** for each planned picture or clip. Look for real footage and portraits as well as stills, since Lumenarrate can play both. Use [references/rights-rules.md](references/rights-rules.md).
 10. **Run the checker, write the dossier, pass the gate, and report.**
 
     ```bash
