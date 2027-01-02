@@ -96,7 +96,8 @@ def phrases(p, n):
     return out
 def words(p): write(f'{p.b}/words.txt', '\n'.join(f'{a:.3f}\t{b:.3f}\t{w}' for a, b, w in phrases(p, 20))+'\n')
 def subtitles(p):
-    f = lambda t: '%02d:%02d:%02d,%03d' % (t//3600, t//60 % 60, t % 60, round(t*1000) % 1000); out = p.mp4[:-4]+'.srt'
+    def f(t): m = round(t*1000); return '%02d:%02d:%02d,%03d' % (m//3600000, m//60000 % 60, m//1000 % 60, m % 1000)
+    out = p.mp4[:-4]+'.srt'
     write(out, '\n'.join(f'{i}\n{f(a)} --> {f(b)}\n{w}\n' for i, (a, b, w) in enumerate(phrases(p, 42), 1))); print('made', out)
 def picture(p):
     c = lambda n: read(f'{K}/core/{n}.swift'); s = read(f'{p.dir}/scenes.swift'); top = section(s, 'TOP')
