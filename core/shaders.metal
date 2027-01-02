@@ -1,3 +1,11 @@
+// the shape of the frame. lumen.py puts other values above these lines for a tall 1080x1920 video
+#ifndef HALFW
+#define HALFW 960.
+#define HALFH 540.
+#define SIDEX 1.77778
+#define SIDEY 1.
+#define SPREAD(a,b) float2(a,b)
+#endif
 #include <metal_stdlib>
 using namespace metal;
 struct U{float t,sub,jx,jy, glow,wP,birth,morph, lon,relief,yaw,zoom, wE,rad,wS,dist, inc,az,roll,wG, gs,wStar,tr,trp, flash,fade,partK,seed, fov,look,u1,u2;};
@@ -89,7 +97,7 @@ static float3 candle(float2 p,constant Y&y,float t){float2 q=(p-float2(y.cx,y.cy
 static float3 waves(float2 p,float t){float r1=length(p-float2(-1.9,.34)),r2=length(p-float2(-1.9,-.34));float a=sin(r1*30.-t*7.)/sqrt(r1+.25),b=sin(r2*30.-t*7.)/sqrt(r2+.25);float I=pow(a+b,2.);float crest=pow(saturate((a+b)*.42),2.);
  float env=smoothstep(2.6,.6,length(p*float2(.8,1.)));return (mix(float3(.05,.16,.55),float3(1.,.62,.25),saturate(I*.28))*I*.16+float3(1.,.75,.4)*crest*.35)*env;}
 kernel void scene(texture2d<float,access::read_write> o[[texture(0)]],constant U&u[[buffer(0)]],constant X&x[[buffer(2)]],constant Y&y[[buffer(3)]],texture2d<float> pg[[texture(1)]],uint2 g[[thread_position_in_grid]]){
- float2 p=(float2(g)+float2(u.jx,u.jy)-float2(960,540))/540.;p.y=-p.y;float r=length(p);float3 c=0;
+ float2 p=(float2(g)+float2(u.jx,u.jy)-float2(HALFW,HALFH))/540.;p.y=-p.y;float r=length(p);float3 c=0;
  if(u.glow>0.)c+=u.glow*(float3(1.,.42,.08)*exp(-r*r*26.)*.9+float3(1.,.2,.03)*exp(-r*5.)*.35);
  if(u.flash>0.)c+=u.flash*(float3(1.,.34,.07)*exp(-r*2.2)*.8+float3(1.,.55,.2)*exp(-abs(p.y)*22.)*exp(-abs(p.x)*1.1)*.5);
  float gv=u.birth*(1.-smoothstep(0.,.35,u.morph))*u.wP;if(gv>0.){float R=.81*u.gs;float z=sqrt(max(0.,1.-r*r/(R*R)));c+=gv*(r<R?float3(.010,.028,.06)*(.35+z)+float3(.05,.16,.38)*pow(1.-z,3.)*.55:float3(.05,.16,.38)*.55*exp(-(r-R)*16./u.gs));}
@@ -129,7 +137,7 @@ vertex V pv(uint i[[vertex_id]],const device P*b[[buffer(0)]],constant U&u[[buff
  float3 m=mix(g,ts,em)+dir*sin(em*3.14159)*(.16+.34*r1*r1);
  float3 rl=float3(tg.xy,(q.b.z-.25)*.31*u.relief+(r1-.5)*.05*u.relief);
  rl=rx(ry(rl,u.yaw),-.70*u.relief);m=mix(m,rl,step(.9999,em));
- float pr=1.8/max(1.8-m.z,.12);float2 sp=float2(m.x/1.77778,m.y)*pr+float2(u.jx-.5,.5-u.jy)/float2(960,540);
+ float pr=1.8/max(1.8-m.z,.12);float2 sp=float2(m.x/SIDEX,m.y/SIDEY)*pr+float2(u.jx-.5,.5-u.jy)/float2(HALFW,HALFH);
  o.pos=float4(sp,m.z>1.6?-1.:.5,1);o.sz=clamp(1.7*pr,1.5,5.);
  float3 gc=mix(float3(.25,.55,1.),float3(.65,.9,1.),r3)*.045*mix(.025,1.,front)*mix(1.,.3+1.5*saturate(g.z/(.74*u.gs)),step(.99,eb))*eb;
  float3 mc=q.c.rgb*u.partK;float fl=sin(em*3.14159);
@@ -138,27 +146,27 @@ fragment float4 pf(V i[[stage_in]]){return float4(i.c,1);}
 struct L{float4 pos[[position]];float3 c;};
 vertex L sv(uint v[[vertex_id]],constant U&u[[buffer(1)]]){uint i=v/2;float3 h=h33(float3(float(i%311),float(i/311),7.7));L o;
  float z=fract(h.z-u.tr/18.)*18.+.15;float dz=u.tr-u.trp;if(v&1){float m=dz>=0.?max(dz,.0):dz;z+=m*1.6;}z=max(z,.12);
- float2 xy=(h.xy-.5)*float2(26.,16.);float2 s=xy*1.8/z;if(v&1)s+=normalize(s+1e-5)*.0022;
- o.pos=float4(s.x/1.77778+(u.jx-.5)/960.,s.y+(.5-u.jy)/540.,.5,1);
+ float2 xy=(h.xy-.5)*SPREAD(26.,16.);float2 s=xy*1.8/z;if(v&1)s+=normalize(s+1e-5)*.0022;
+ o.pos=float4(s.x/SIDEX+(u.jx-.5)/HALFW,s.y/SIDEY+(.5-u.jy)/HALFH,.5,1);
  float b=smoothstep(18.,11.,z)*smoothstep(.12,1.2,z)*(.25+2.2*pow(fract(h.x*91.7),6.));
  o.c=b*u.wStar*.25*mix(float3(1.,.8,.6),float3(.65,.82,1.),fract(h.y*37.));return o;}
 fragment float4 sf(L i[[stage_in]]){return float4(i.c,1);}
 kernel void comp(texture2d<float,access::write> o[[texture(0)]],texture2d<float> hdr[[texture(1)]],texture2d<float> b1[[texture(2)]],texture2d<float> b2[[texture(3)]],texture2d<float> eht[[texture(4)]],texture2d<float> tx[[texture(5)]],
  constant U&u[[buffer(0)]],constant X&x[[buffer(2)]],uint2 g[[thread_position_in_grid]]){constexpr sampler s(filter::linear,address::clamp_to_edge);
- float2 px=float2(g)+.5,uv=px/float2(1920,1080),v=uv-.5;float3 E=0;
+ float2 px=float2(g)+.5,uv=px/float2(2*HALFW,2*HALFH),v=uv-.5;float3 E=0;
  if(u.wE>0.){int n=u.rad>.001?14:1;for(int i=0;i<n;i++){float z=u.zoom*(1.+u.rad*(float(i)+h31(float3(px,u.seed)))/14.);
-   float2 e=(px-float2(960,540))/(1.3352*z)+float2(722,385);E+=max(eht.sample(s,e/float2(1438,838)).rgb-float3(.04,.016,.012),0.)*1.03;}E*=u.wE/float(n);
+   float2 e=(px-float2(HALFW,HALFH))/(1.3352*z)+float2(722,385);E+=max(eht.sample(s,e/float2(1438,838)).rgb-float3(.04,.016,.012),0.)*1.03;}E*=u.wE/float(n);
   E=pow(max(E,1e-5),1.+(1.-u.wE)*float3(.2,.9,1.8));}
  float2 ca=v*dot(v,v)*.006;float3 S=float3(hdr.sample(s,uv+ca).r,hdr.sample(s,uv).g,hdr.sample(s,uv-ca).b);
  S+=b1.sample(s,uv).rgb*.24+b2.sample(s,uv).rgb*.18;S=pow(1.-exp(-S),float3(1./1.6));
  float3 c=1.-(1.-saturate(E))*(1.-S);
- float2 dp=(px-float2(960,540))/540.;dp.y=-dp.y;for(int k=0;k<2;k++){float3 D=k==0?float3(x.d1x,x.d1y,x.d1r):float3(x.d2x,x.d2y,x.d2r);float w=k==0?x.d1w:x.d2w;if(w>0.&&D.z>0.){
+ float2 dp=(px-float2(HALFW,HALFH))/540.;dp.y=-dp.y;for(int k=0;k<2;k++){float3 D=k==0?float3(x.d1x,x.d1y,x.d1r):float3(x.d2x,x.d2y,x.d2r);float w=k==0?x.d1w:x.d2w;if(w>0.&&D.z>0.){
   float l=length(dp-D.xy);float th=max(.004,D.z*.02);c*=1.-w*(1.-smoothstep(D.z-.003,D.z+.003,l));float q=(l-D.z*1.01)/th;c+=w*x.rim*(float3(1.,.62,.25)*exp(-q*q)*.95+float3(1.,.35,.07)*exp(-max(l-D.z,0.)/(D.z*.13+.01))*step(D.z,l)*.55);}}c*=1.-.7*dot(v,v);
  float4 t=tx.read(g);c=c*(1.-t.a)+t.rgb;c=pow(max(c,1e-5),1.+(1.-u.fade)*float3(0.,.5,1.1))*u.fade;
  c+=(h31(float3(px,u.seed))+h31(float3(px+91.,u.seed+7.))-1.)*(2./255.);o.write(float4(saturate(c),1),g);}
 
 static float3 view(float3 p,constant X&x){p=ry(p,x.yaw);p=rx(p,x.tilt);p.z-=x.cam;return p;}
-static float4 clip(float3 v,constant U&u){float w=-v.z;return float4(v.x*1.8/1.77778+(u.jx-.5)/960.*w,v.y*1.8+(.5-u.jy)/540.*w,.5*w,w);}
+static float4 clip(float3 v,constant U&u){float w=-v.z;return float4(v.x*1.8/SIDEX+(u.jx-.5)/HALFW*w,v.y*1.8/SIDEY+(.5-u.jy)/HALFH*w,.5*w,w);}
 struct Q{float4 pos[[position]];float sz[[point_size]];float3 c;float3 e;};
 static float chirp(float tau){return tau>0.?-9.5*pow(tau,.625):0.;}
 static float hgt(float2 p,constant X&x,thread float&hot){float r=length(p);float well=-x.grDepth/sqrt(r*r+.10);hot=saturate(x.grDepth*.5/(r*r+.25));
@@ -169,12 +177,12 @@ vertex Q gv(uint v[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2
  float f=smoothstep(6.6,3.,r)*exp(-max(0.,-yy-2.5)*.35);o.c=mix(float3(.10,.30,.75),float3(1.,.45,.12),hot)*(.55+.9*hot)*f*x.wGr*.25;o.e=0;return o;}
 vertex Q swv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]]){float3 h=h33(float3(float(i%997),float(i/997),3.1));float3 h2=h33(h*311.7);Q o;
  float ta=fract(h.x+u.t*(.10+.05*h2.x));float r=x.swR*.97+2.5*pow(1.-ta,1.6);float an=h.y*6.2832+2.6*ta*ta+1.3/(r+.25)*1.5+u.t*.12/(r+.2);
- float2 q=float2(cos(an),sin(an))*r*(1.+.05*(h2.y-.5));o.pos=float4(q.x/1.77778+(u.jx-.5)/960.,q.y+(.5-u.jy)/540.,.5,1);
+ float2 q=float2(cos(an),sin(an))*r*(1.+.05*(h2.y-.5));o.pos=float4(q.x/SIDEX+(u.jx-.5)/HALFW,q.y/SIDEY+(.5-u.jy)/HALFH,.5,1);
  float on=smoothstep(h.z-.02,h.z+.02,pow(x.swP,2.2));float big=step(.985,h2.z);o.sz=mix(1.7,5.,big);
  o.c=mix(float3(1.,.72,.30),float3(1.,.42,.10),h2.y)*on*x.wSw*.25*mix(.16,.5,big)*smoothstep(0.,.12,ta)*(1.-smoothstep(.93,1.,ta)*.5)/(.55+.9*r);o.e=0;return o;}
 vertex Q fov(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]]){float3 h=h33(float3(float(i%997),float(i/997),5.3));float3 h2=h33(h*173.3);Q o;
  float v=.62+.95*h.x*h.x,G=.92,T=2.*v/G;float ta=fract(h.y+x.foT/T)*T;float r=1.5+v*ta-.5*G*ta*ta;float an=(h.z-.5)*1.7+.10*(h2.x-.5)*ta;float2 q=float2(0,-2.05)+float2(sin(an),cos(an))*r;
- o.pos=float4(q.x/1.77778+(u.jx-.5)/960.,q.y+(.5-u.jy)/540.,.5,1);float sp=abs(v-G*ta)/v;o.sz=mix(1.6,3.4,step(.95,h2.y));
+ o.pos=float4(q.x/SIDEX+(u.jx-.5)/HALFW,q.y/SIDEY+(.5-u.jy)/HALFH,.5,1);float sp=abs(v-G*ta)/v;o.sz=mix(1.6,3.4,step(.95,h2.y));
  o.c=mix(float3(1.,.40,.10),float3(1.,.93,.78),sp)*(.10+.16*h2.z)*x.wFo*.25*1.4;o.e=0;return o;}
 vertex Q orv(uint v[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]]){const int S=220;int i=v/2,l=i/S;float s=(float(i%S)+float(v&1))/float(S);float3 h=h33(float3(l,2.7,9.1)),h2=h33(float3(l,8.1,1.3));Q o;
  float a=.55+2.6*h.x*h.x,e=.25+.62*h.y,n=2.4/pow(a,1.5);float M=h.z*6.2832+n*(x.orT-s*min(1.5,1.9/n));float E=M+e*sin(M);for(int k=0;k<6;k++)E-=(E-e*sin(E)-M)/(1.-e*cos(E));
@@ -187,20 +195,20 @@ vertex Q gav(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(
  if(kind<.24){float3 g3=normalize(float3(h.y,h2.x,h2.y)-.5+1e-4);float gr=.46*pow(h.x,1.7);r=gr*length(g3.xz);an=atan2(g3.z,g3.x);y=gr*g3.y*.62;c=float3(1.,.74,.42)*1.25;}
  else{r=.18+2.1*pow(h.x,.85);float arm=floor(h.y*2.)*3.14159;float sp=.20+.24*r;an=arm+2.35*log(r+.12)*1.25+(h2.x+h2.y-1.)*sp*2.4/(r+.35);y=(h2.y-.5)*.05;c=mix(float3(1.,.70,.42),float3(.42,.62,1.),smoothstep(.2,1.2,r+gs*.2));if(fract(h2.x*37.)>.965)c=float3(1.,.30,.42)*2.4;c*=exp(-r*.55);}
  an+=-x.gaA*(.35+.0*r);float3 p=float3(cos(an)*r,y,sin(an)*r)*x.gaS;float3 w=view(p,x);o.pos=clip(w,u);o.sz=clamp(3.6*x.gaS/max(-w.z,.3)*1.6,1.5,4.);o.c=c*x.wGa*.25*.085*(2.4/(o.sz*o.sz))*2.;o.e=0;return o;}
-vertex Q dfv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]]){float3 h=h33(float3(float(i%311),float(i/311),4.4)),h2=h33(h*51.7);Q o;float z=fract(h.z-x.dfTr/24.)*24.+.4;float2 q=(h.xy-.5)*float2(34.,20.)*1.8/z;
- o.pos=float4(q.x/1.77778+(u.jx-.5)/960.,q.y+(.5-u.jy)/540.,.5,1);float s=.10+.5*h2.x*h2.x*h2.x;o.sz=clamp(s*1.8/z*1080.*1.5,2.5,260.);float far=saturate(z/24.);
+vertex Q dfv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]]){float3 h=h33(float3(float(i%311),float(i/311),4.4)),h2=h33(h*51.7);Q o;float z=fract(h.z-x.dfTr/24.)*24.+.4;float2 q=(h.xy-.5)*SPREAD(34.,20.)*1.8/z;
+ o.pos=float4(q.x/SIDEX+(u.jx-.5)/HALFW,q.y/SIDEY+(.5-u.jy)/HALFH,.5,1);float s=.10+.5*h2.x*h2.x*h2.x;o.sz=clamp(s*1.8/z*1080.*1.5,2.5,260.);float far=saturate(z/24.);
  float3 c=mix(mix(float3(.6,.74,1.),float3(1.,.8,.55),h2.y),float3(1.,.16,.05),saturate(x.dfRed*1.25-.15+.35*(far-.5)));o.c=c*x.wDf*.25*smoothstep(24.,17.,z)*smoothstep(.4,1.6,z)*(.35+1.1*h2.z)*(1.-.45*x.dfRed);o.e=float3(2.,h2.z*3.14159,.22+.7*h2.y);return o;}
 fragment float4 qf(Q i[[stage_in]],float2 pc[[point_coord]]){float a=1.;if(i.e.x>1.5){float2 q=pc*2.-1.;float c=cos(i.e.y),s=sin(i.e.y);q=float2(q.x*c-q.y*s,(q.x*s+q.y*c)/i.e.z);float r=length(q);a=(1.6*exp(-r*r*30.)+.55*exp(-r*4.5))*smoothstep(1.,.6,length(pc*2.-1.));}
  else if(i.e.x>.5){float r=length(pc*2.-1.);a=(2.2*exp(-r*r*60.)+.35*exp(-r*6.))*smoothstep(1.,.5,r);}return float4(i.c*a,1);}
 fragment float4 lf(Q i[[stage_in]]){return float4(i.c,1);}
 vertex Q lsv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant Y&y[[buffer(3)]]){float3 h=h33(float3(float(i%997),float(i/997),6.1)),h2=h33(h*211.3);Q o;const float T=4.4;float age=fract(h.x+u.t*.23)*T;float2 q=float2(-2.15,-1.0+2.*h.y),v=float2(1.,0);float2 m=float2(y.lsX,y.lsY);
  float dt=T/56.;int n=int(age/dt);float al=1.;for(int k=0;k<=n;k++){float s=k==n?age-float(n)*dt:dt;float2 d=m-q;float r2=dot(d,d);if(r2<y.lsR*y.lsR){al=0.;break;}v+=d*(y.lsG/pow(r2+.02,1.5))*s;q+=v*s;}
- o.pos=float4(q.x/1.77778+(u.jx-.5)/960.,q.y+(.5-u.jy)/540.,.5,1);o.sz=mix(9.,30.,h2.x*h2.x*h2.x);o.c=mix(float3(1.,.70,.32),float3(1.,.95,.82),h2.y)*(.35+.75*h2.z)*al*y.wLs*.25*1.5;o.e=float3(1,0,1);return o;}
-vertex Q snv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant Y&y[[buffer(3)]]){float3 h=h33(float3(float(i%997),float(i/997),2.6)),h2=h33(h*133.1);Q o;float z=.35+3.2*h.z;float sp=(.45+.35*h2.x)/z;float yy=1.25-fract(h.y+u.t*sp*.5)*2.5;float x=(fract(h.x-u.t*(.10+.05*h2.y)/z)-.5)*4.4+.05*sin(u.t*1.7+h2.z*30.)/z;
- o.pos=float4(x/1.77778+(u.jx-.5)/960.,yy+(.5-u.jy)/540.,.5,1);o.sz=clamp(9./z,2.,30.);o.c=float3(.62,.72,.92)*y.wSn*.25*(.16+.45*h2.y)/(.6+.35/z);o.e=float3(1,0,1);return o;}
+ o.pos=float4(q.x/SIDEX+(u.jx-.5)/HALFW,q.y/SIDEY+(.5-u.jy)/HALFH,.5,1);o.sz=mix(9.,30.,h2.x*h2.x*h2.x);o.c=mix(float3(1.,.70,.32),float3(1.,.95,.82),h2.y)*(.35+.75*h2.z)*al*y.wLs*.25*1.5;o.e=float3(1,0,1);return o;}
+vertex Q snv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant Y&y[[buffer(3)]]){float3 h=h33(float3(float(i%997),float(i/997),2.6)),h2=h33(h*133.1);Q o;float z=.35+3.2*h.z;float sp=(.45+.35*h2.x)/z;float yy=(1.25-fract(h.y+u.t*sp*.5)*2.5)*SIDEY;float x=(fract(h.x-u.t*(.10+.05*h2.y)/z)-.5)*4.4+.05*sin(u.t*1.7+h2.z*30.)/z;
+ o.pos=float4(x/SIDEX+(u.jx-.5)/HALFW,yy/SIDEY+(.5-u.jy)/HALFH,.5,1);o.sz=clamp(9./z,2.,30.);o.c=float3(.62,.72,.92)*y.wSn*.25*(.16+.45*h2.y)/(.6+.35/z);o.e=float3(1,0,1);return o;}
 fragment float4 snf(Q i[[stage_in]],float2 pc[[point_coord]]){float r=length(pc*2.-1.);return float4(i.c*smoothstep(1.,.1,r),1);}
 vertex Q elv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant Y&y[[buffer(3)]]){Q o;float n=float(i)+.5;float r=sqrt(n/1500.),an=n*2.39996;float3 h=h33(float3(float(i%311),float(i/311),8.3));float j=y.elJ;float2 q=float2(cos(an),sin(an))*r*y.elR;q+=j*.030*float2(sin(u.t*(9.+7.*h.x)+h.y*40.),cos(u.t*(8.+9.*h.z)+h.x*40.));
- o.pos=float4(q.x/1.77778+(u.jx-.5)/960.,q.y+(.5-u.jy)/540.,.5,1);o.sz=clamp(34.*y.elR+6.,10.,40.);o.c=mix(float3(.25,.5,1.),float3(.8,.92,1.),h.z)*y.elW*.25*(.55+.5*j)*(1.-.35*r);o.e=float3(1,0,1);return o;}
+ o.pos=float4(q.x/SIDEX+(u.jx-.5)/HALFW,q.y/SIDEY+(.5-u.jy)/HALFH,.5,1);o.sz=clamp(34.*y.elR+6.,10.,40.);o.c=mix(float3(.25,.5,1.),float3(.8,.92,1.),h.z)*y.elW*.25*(.55+.5*j)*(1.-.35*r);o.e=float3(1,0,1);return o;}
 vertex Q clv(uint i[[vertex_id]],constant U&u[[buffer(1)]],constant X&x[[buffer(2)]],constant Y&y[[buffer(3)]]){float3 h=h33(float3(float(i%997),float(i/997),7.7)),h2=h33(h*151.3);Q o;float m=clamp(h.x,.0005,.985);float r=y.clR/sqrt(max(pow(m,-.66667)-1.,.02));r=min(r,y.clR*6.);float ct=h.y*2.-1.,st=sqrt(1.-ct*ct),ph=h.z*6.2832+u.t*.05/(.4+r);float3 p=float3(st*cos(ph),ct,st*sin(ph))*r;float3 w=view(p,x);o.pos=clip(w,u);
  float big=smoothstep(.988,1.,h2.x);float z=max(-w.z,.15);o.sz=clamp((1.7+5.5*big)*3.2/z,1.5,26.);float3 cool=mix(float3(1.,.80,.56),float3(.70,.83,1.),h2.y),warm=mix(float3(1.,.44,.14),float3(1.,.80,.52),h2.y);float3 c=mix(cool,warm,y.clT);if(h2.z>.94)c=float3(1.,.42,.16);
  o.c=c*y.clW*.25*(.18+1.5*big+.35*h2.z*h2.z)*smoothstep(.15,.5,z)*mix(1.,1.7*exp(-r*1.2)+.35,y.clC);o.e=o.sz>5.?float3(1,0,1):float3(0);return o;}
