@@ -1,0 +1,9 @@
+# A tall 1080x1920 video for YouTube Shorts and Instagram Reels. Each "# Part" in narration.txt is one Short
+shape = tall
+# words a second while speaking. 3.5 gives about 185 to 195 words a minute with these pauses
+speed = 3.5
+# seconds of silence: between sentences, between paragraphs, before the first word, after the last
+pause = 0.22
+break = 0.38
+lead = 0.25
+tail = 0.8

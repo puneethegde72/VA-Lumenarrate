@@ -38,7 +38,7 @@ def norm(s, say):
     s = re.sub(r'\b(\d+)\.(\d+)', lambda m: big(int(m.group(1)))+' point '+' '.join(ONES[int(d)] for d in m.group(2)), s)
     s = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: {'1':'first','2':'second','3':'third','4':'fourth','5':'fifth'}.get(m.group(1), big(int(m.group(1)))+'th'), s)
     s = re.sub(r'\d+', lambda m: big(int(m.group())), s).replace('%', ' percent')
-    for a, b in [('center','centre'), ('color','colour'), ('kilometers','kilometres'), ('gray','grey')]: s = s.replace(a, b)
+    for a, b in [('center','centre'), ('color','colour'), ('kilometers','kilometres'), ('meters','metres'), ('gray','grey')]: s = s.replace(a, b)
     return re.sub(r"[^\w' ]", ' ', s.replace('-', ' ')).split()
 def compare(text, heard, say):
     """-> (real differences, name spellings the transcriber cannot know)"""

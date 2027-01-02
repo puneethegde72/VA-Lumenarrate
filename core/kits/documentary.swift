@@ -9,39 +9,39 @@ struct Spine{var p:[Pt]=[],n:[Pt]=[],at:[Double]=[],len=0.0
  var dir:Double{let a=p[p.count-6],b=p.last!;return atan2(b.1-a.1,b.0-a.0)}}
 func glowOval(_ x:Double,_ y:Double,_ rx:Double,_ ry:Double,_ c:Int,_ a:Double){C.saveGState();C.translateBy(x:x,y:y);C.scaleBy(x:1,y:ry/rx);let q=comps(c),g=CGGradient(colorsSpace:srgb,colors:[CGColor(srgbRed:q.0,green:q.1,blue:q.2,alpha:a),CGColor(srgbRed:q.0,green:q.1,blue:q.2,alpha:a*0.6),CGColor(srgbRed:q.0,green:q.1,blue:q.2,alpha:0)] as CFArray,locations:[0,0.5,1])!;C.drawRadialGradient(g,startCenter:.zero,startRadius:0,endCenter:.zero,endRadius:rx,options:[]);C.restoreGState()}
 // a camera: zoom z on the point x,y, turned by tilt degrees
-func view(_ z:Double,_ x:Double,_ y:Double,_ tilt:Double=0,_ f:()->Void){C.saveGState();C.translateBy(x:960,y:540);if tilt != 0{C.rotate(by:tilt*Double.pi/180)};C.scaleBy(x:z,y:z);C.translateBy(x:-x,y:-y);f();C.restoreGState()}
+func view(_ z:Double,_ x:Double,_ y:Double,_ tilt:Double=0,_ f:()->Void){C.saveGState();C.translateBy(x:midX,y:midY);if tilt != 0{C.rotate(by:tilt*Double.pi/180)};C.scaleBy(x:z,y:z);C.translateBy(x:-x,y:-y);f();C.restoreGState()}
 // a tongue that comes and goes, from 0 to 1. Snakes have no eyelids, so never make them blink
 func flick(_ t:Double,_ sd:Double)->Double{let u=(t+sd).truncatingRemainder(dividingBy:2.3);return u<0.62 ? sin(Double.pi*u/0.62):0}
 // one shot. q runs from 0 to 1 between the times a and b
 func shot(_ a:Double,_ b:Double,_ f:(Double)->Void){if TT>=a&&TT<b{f((TT-a)/max(0.01,b-a))}}
-func whole(_ c:Int,_ a:Double){fill(CGPath(rect:CGRect(x:0,y:0,width:1920,height:1080),transform:nil),c,a)}
+func whole(_ c:Int,_ a:Double){fill(CGPath(rect:CGRect(x:0,y:0,width:frameW,height:frameH),transform:nil),c,a)}
 let gold=nsc(0xFFC46A),icy=nsc(0xBFE4FF)
 // light added on top of light
 func add(_ f:()->Void){C.saveGState();C.setBlendMode(.plusLighter);f();C.restoreGState()}
 // the background: colour at the top, colour at the bottom
-func night(_ top:Int,_ bot:Int){vgrad(0,0,1920,1080,rgb(bot),rgb(top))}
+func night(_ top:Int,_ bot:Int){vgrad(0,0,frameW,frameH,rgb(bot),rgb(top))}
 // darkens the edges. Call it last, before the words
-func edgeDark(_ a:Double){let g=CGGradient(colorsSpace:srgb,colors:[rgb(0,0),rgb(0,0),rgb(0,a)] as CFArray,locations:[0,0.45,1])!;C.saveGState();C.translateBy(x:960,y:540);C.scaleBy(x:1.78,y:1);C.drawRadialGradient(g,startCenter:.zero,startRadius:0,endCenter:.zero,endRadius:690,options:[.drawsAfterEndLocation]);C.restoreGState()}
+func edgeDark(_ a:Double){let g=CGGradient(colorsSpace:srgb,colors:[rgb(0,0),rgb(0,0),rgb(0,a)] as CFArray,locations:[0,0.45,1])!;C.saveGState();C.translateBy(x:midX,y:midY);C.scaleBy(x:frameW<frameH ? 1:1.78,y:frameW<frameH ? 1.78:1);C.drawRadialGradient(g,startCenter:.zero,startRadius:0,endCenter:.zero,endRadius:690,options:[.drawsAfterEndLocation]);C.restoreGState()}
 // drifting specks
-func dust(_ t:Double,_ n:Int,_ col:Int,_ a:Double){add{for i in 0..<n{let z=0.4+hs(i,3),x=(hs(i,1)*2100+t*14*z).truncatingRemainder(dividingBy:2100)-90,y=(hs(i,2)*1100+t*7*z).truncatingRemainder(dividingBy:1100);glowOval(x,y,3+7*z*hs(i,5),3+7*z*hs(i,5),col,a*(0.3+0.7*hs(i,4))*(0.6+0.4*sin(t*0.9+Double(i))))}}}
+func dust(_ t:Double,_ n:Int,_ col:Int,_ a:Double){add{for i in 0..<n{let z=0.4+hs(i,3),x=(hs(i,1)*2100+t*14*z).truncatingRemainder(dividingBy:2100)-90,y=(hs(i,2)*(frameH+20)+t*7*z).truncatingRemainder(dividingBy:frameH+20);glowOval(x,y,3+7*z*hs(i,5),3+7*z*hs(i,5),col,a*(0.3+0.7*hs(i,4))*(0.6+0.4*sin(t*0.9+Double(i))))}}}
 // a bank of mist at height y
 func mist(_ t:Double,_ y:Double,_ col:Int,_ a:Double,_ sd:Int){for i in 0..<9{let x=(hs(i,sd)*2600+t*(10+14*hs(i,sd+1))).truncatingRemainder(dividingBy:2600)-340;glowOval(x,y+90*(hs(i,sd+2)-0.5),420+260*hs(i,sd+3),70+60*hs(i,sd+4),col,a*(0.5+0.5*hs(i,sd+5)))}}
 // a floor of lines running to the horizon at height hy
-func floorGrid(_ hy:Double,_ col:Int,_ a:Double,_ t:Double){for i in -30...30{let x=960+Double(i)*230;stroke(poly([(960+Double(i)*46,hy),(x+Double(i)*60,-20)],false),col,1.5,a*(1-abs(Double(i))/34))};for j in 0..<15{let u=(Double(j)+(t*0.10).truncatingRemainder(dividingBy:1))/15,y=hy-(hy+20)*u*u;stroke(poly([(-10,y),(1930,y)],false),col,1.5,a*min(1,u*2.4))};vgrad(0,hy-70,1920,90,rgb(0x04070C,0),rgb(0x04070C,1))}
+func floorGrid(_ hy:Double,_ col:Int,_ a:Double,_ t:Double){for i in -30...30{let x=midX+Double(i)*230;stroke(poly([(midX+Double(i)*46,hy),(x+Double(i)*60,-20)],false),col,1.5,a*(1-abs(Double(i))/34))};for j in 0..<15{let u=(Double(j)+(t*0.10).truncatingRemainder(dividingBy:1))/15,y=hy-(hy+20)*u*u;stroke(poly([(-10,y),(1930,y)],false),col,1.5,a*min(1,u*2.4))};vgrad(0,hy-70,1920,90,rgb(0x04070C,0),rgb(0x04070C,1))}
 // a line that glows
 func glowLine(_ p:CGPath,_ col:Int,_ w:Double,_ a:Double){add{stroke(p,col,w*7,a*0.07);stroke(p,col,w*3.4,a*0.16)};stroke(p,mix(col,0xFFFFFF,0.35),w,a)}
 // small words, then one big one: words2("only","27 BONES",900,e,0xFFC46A)
-func words2(_ a0:String,_ b0:String,_ y:Double,_ a:Double,_ col:Int){if a<=0{return};let f1=NSFont(name:"AvenirNext-DemiBold",size:54)!,f2=NSFont(name:"AvenirNext-Heavy",size:104)!;let w1=Double((a0 as NSString).size(withAttributes:[.font:f1]).width),w2=Double((b0 as NSString).size(withAttributes:[.font:f2]).width)+Double(b0.count)*2,x=960-(w1+w2+26)/2;C.saveGState();C.setShadow(offset:.zero,blur:34,color:rgb(col,0.55*a));txt(b0,104,"Heavy",x+w1+26,y,.l,a,kern:2,col:nsc(col));C.restoreGState();txt(a0,54,"DemiBold",x,y+17,.l,a,kern:0)}
+func words2(_ a0:String,_ b0:String,_ y:Double,_ a:Double,_ col:Int){if a<=0{return};let f1=NSFont(name:"AvenirNext-DemiBold",size:54)!,f2=NSFont(name:"AvenirNext-Heavy",size:104)!;let w1=Double((a0 as NSString).size(withAttributes:[.font:f1]).width),w2=Double((b0 as NSString).size(withAttributes:[.font:f2]).width)+Double(b0.count)*2,x=midX-(w1+w2+26)/2;C.saveGState();C.setShadow(offset:.zero,blur:34,color:rgb(col,0.55*a));txt(b0,104,"Heavy",x+w1+26,y,.l,a,kern:2,col:nsc(col));C.restoreGState();txt(a0,54,"DemiBold",x,y+17,.l,a,kern:0)}
 // one strong line, centred on x
 func shout(_ s:String,_ z:Double,_ x:Double,_ y:Double,_ a:Double,_ col:Int,_ sp:Double=4){if a<=0.01{return};C.saveGState();C.setShadow(offset:.zero,blur:40,color:rgb(col,0.6*a));txt(s,CGFloat(z),"Heavy",x,y,.c,a,kern:sp,col:nsc(mix(col,0xFFFFFF,0.12)));C.restoreGState()}
-// the source of a picture, bottom right. Show it as long as the picture shows
-func credit(_ s:String,_ a:Double){txt(s,24,"Medium",1880,30,.r,a*0.80)}
+// the source of a picture, bottom right, or top left in a tall video, where the apps put no buttons. Show it as long as the picture shows
+func credit(_ s:String,_ a:Double){if frameW<frameH{txt(s,26,"Medium",60,1840,.l,a*0.85)}else{txt(s,24,"Medium",1880,30,.r,a*0.80)}}
 // a real object cut out of its background with "lumen.py cutout", lit by a light that crosses it. sweep runs from 0 to 1
 func relic(_ im:CGImage,_ x:Double,_ y:Double,_ h:Double,_ rot:Double,_ sweep:Double,_ a:Double=1,_ glow:Double=1){let s=h/Double(im.height),w=Double(im.width)*s,R=CGRect(x:-w/2,y:-h/2,width:w,height:h);add{glowOval(x,y,h*0.95,h*0.80,0xD88A3A,0.20*glow*a);glowOval(x-h*0.3,y+h*0.3,h*0.6,h*0.5,0x4A8AB0,0.16*glow*a)}
  C.saveGState();C.setAlpha(a);C.translateBy(x:x,y:y);C.rotate(by:rot);C.interpolationQuality = .high;C.beginTransparencyLayer(auxiliaryInfo:nil);C.draw(im,in:R);C.setBlendMode(.plusLighter);C.setAlpha(0.42);C.draw(im,in:R);C.setAlpha(1);C.setBlendMode(.sourceAtop)
  C.drawLinearGradient(CGGradient(colorsSpace:srgb,colors:[rgb(0x02060A,0.74),rgb(0x02060A,0.05),rgb(0xFFD9A0,0.30),rgb(0x02060A,0.05),rgb(0x02060A,0.74)] as CFArray,locations:[0,0.32,0.5,0.68,1])!,start:CGPoint(x:-w*1.1+w*sweep*1.6-w*0.3,y:h*0.35),end:CGPoint(x:w*0.6+w*sweep*1.6-w*0.3,y:-h*0.35),options:[.drawsBeforeStartLocation,.drawsAfterEndLocation]);C.endTransparencyLayer();C.restoreGState()}
 // a photograph that fills the screen, darkened to sit with the drawn shots. z 1 or more, dx dy move it
-func photo(_ im:CGImage,_ z:Double=1.1,_ dx:Double=0,_ dy:Double=0,dark:Double=0.34){let k=max(1920/Double(im.width),1080/Double(im.height))*z,w=Double(im.width)*k,h=Double(im.height)*k;C.saveGState();C.interpolationQuality = .high;C.draw(im,in:CGRect(x:960-w/2+dx,y:540-h/2+dy,width:w,height:h));C.restoreGState();whole(0x1A1410,dark);vgrad(0,560,1920,520,rgb(0x0A1018,0),rgb(0x060A12,0.90))}
+func photo(_ im:CGImage,_ z:Double=1.1,_ dx:Double=0,_ dy:Double=0,dark:Double=0.34){let k=max(frameW/Double(im.width),frameH/Double(im.height))*z,w=Double(im.width)*k,h=Double(im.height)*k;C.saveGState();C.interpolationQuality = .high;C.draw(im,in:CGRect(x:midX-w/2+dx,y:midY-h/2+dy,width:w,height:h));C.restoreGState();whole(0x1A1410,dark);vgrad(0,frameH-520,frameW,520,rgb(0x0A1018,0),rgb(0x060A12,0.90))}
 // a scale in metres (or any unit): x0 is zero, m is pixels for one unit
 func ruler(_ x0:Double,_ y0:Double,_ m:Double,_ n:Int,_ unit:String="m",step:Int=5){stroke(poly([(x0,y0),(x0+m*Double(n),y0)],false),0xFFFFFF,3,0.8);for i in 0...n{let X=x0+m*Double(i),B=i%step==0;stroke(poly([(X,y0),(X,y0+(B ? 26:13))],false),0xFFFFFF,B ? 3:2,0.8);if B{txt("\(i) \(unit)",32,"DemiBold",X,y0-54,.c,0.95)}}}
 // the uncertain part of a measurement, between a and b
@@ -125,3 +125,7 @@ let boa=Lit(deep:0x0C0604,base:0x553A24,band:0x1C100A,belly:0x7E6340,rim:0xFFC38
 func eyeOpens(_ o:Double,_ z:Double,_ L:Lit){night(0x03080B,0x010203);giantHead((960-18*z,540-9.2*z),0,z,L,t:TT,glow:o,lid:0.12);C.drawRadialGradient(CGGradient(colorsSpace:srgb,colors:[rgb(0,1-ss(0,0.55,o)),rgb(0,1-0.85*ss(0.25,1,o)),rgb(0,1)] as CFArray,locations:[0,0.42,1])!,startCenter:CGPoint(x:960,y:540),startRadius:0,endCenter:CGPoint(x:960,y:540),endRadius:560+620*o,options:[.drawsAfterEndLocation]);edgeDark(0.70)}
 // coils that close on a red light. k from 0 (open) to 1 (tight), life is how bright the light still is
 func coils(_ k:Double,_ life:Double,_ L:Lit){let t=TT,D=470-250*k;night(0x140808,0x020101);add{glowOval(960,540,560-200*k,500-190*k,0xFF3A1A,(0.85+0.25*sin(t*9))*life);glowOval(960,540,230-60*k,210-60*k,0xFFB060,(0.55+0.3*sin(t*9))*life)};for i in 0..<7{let a=0.35+Double(i)*0.8976+0.10*k,sg=i%2==0 ? 1.0 : -1.0,dd=D+Double((i*3)%4)*22;let P=Spine((0...10).map{j in let u = -1+Double(j)/5,al=1500*u,rd=dd+185-150*u*u+14*sin(u*5+Double(i)+t);return(960+rd*cos(a)-al*sin(a),540+rd*sin(a)+al*cos(a))},230);C.saveGState();C.setShadow(offset:.zero,blur:60,color:rgb(0,1));giant(P,{_ in 176},L,28,rim:0.8,seedShift:t*150*sg);C.restoreGState()};edgeDark(0.80)}
+// a running clock in the top corner: runClock("MISSION TIME",secondsNow,e). Count up, or down to the moment
+func runClock(_ s:String,_ n:Double,_ a:Double,_ col:Int=0xFFC46A){if a<=0.01{return};let v=Int(abs(n)),z=String(format:"%02d:%02d:%02d",v/3600,v/60%60,v%60),y=frameW<frameH ? 1690.0:960.0;glowOval(74,y+22,16,16,col,a*(n.truncatingRemainder(dividingBy:1)<0.5 ? 0.95:0.35));txt(z,54,"DemiBold",104,y-8,.l,a,kern:2);txt(s,24,"DemiBold",106,y-42,.l,a*0.75,kern:3,col:nsc(col))}
+// who this is: nameTag("Gus Grissom","Commander",x,y,e), beside or under a portrait
+func nameTag(_ n:String,_ role:String,_ x:Double,_ y:Double,_ a:Double){if a<=0.01{return};fill(CGPath(rect:CGRect(x:x,y:y-34,width:4,height:84*a),transform:nil),0xFFC46A,a);txt(n,44,"DemiBold",x+22,y+4,.l,a,kern:0.6);txt(role,28,"Medium",x+22,y-34,.l,a*0.85,kern:0.6,col:nsc(0xFFC46A))}

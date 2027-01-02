@@ -33,6 +33,7 @@ def main():
             elif conf.get(i) == 'unknown': rev.append(f'{where}: {i} is unknown. Use it only as something not known')
     t = re.sub(r'<!--.*?-->', '', open(o, encoding='utf-8').read(), flags=re.S)
     pieces = re.split(r'^## (Part \d+\. .*)$', t, flags=re.M); head = pieces[0]
+    if blank(field(head, 'Idea')): rev.append('outline: "Idea" is empty. Which of the five ideas is this, and why would a stranger choose it?')
     for f in ('Story sentence', 'Driving question', 'Final answer', 'Last image', 'Story type', 'How this differs', 'Our argument', 'Original elements', 'Total words'):
         if blank(field(head, f)): err.append(f'outline: "{f}" is empty')
     if field(head, 'Argument approved').lower().rstrip('.') != 'yes': rev.append('outline: the user has not approved the argument yet')
@@ -55,7 +56,8 @@ def main():
     if total and got and abs(got-total) > total*.05: rev.append(f'parts add up to {got} words, but the total is {total}')
     if re.search(r'\band then\b', t, re.I): rev.append('"and then" appears: check whether a real "but" or "therefore" joins those beats')
     q = field(head, 'Driving question'); claims('outline head', head)
-    print(f'{o}\n{len(titles)} parts, {got} words: about {got/140:.0f} min at 140 words per minute, {got/160:.0f} at 160')
+    print(f'{o}\n{len(titles)} parts, {got} words: about {got/160:.0f} min at 160 words per minute, {got/140:.0f} at 140')
+    if len(pieces) > 2 and re.match(r'(?i)(in|on)\s+(the\s+)?([a-z\-]+\s+(of\s+)?)?(january|february|march|april|may|june|july|august|september|october|november|december|\d{3,4})\b', field(pieces[2], 'Situation')): rev.append('Part 1 opens on a date. Open on one person or object in one moment')
     if conf:
         spare = [i for i, v in conf.items() if v not in ('unverified', 'unknown') and i not in used]
         if spare: print('Claims not used: ' + ', '.join(spare[:20]) + (' ...' if len(spare) > 20 else ''))
@@ -67,6 +69,9 @@ def main():
             elif len(chosen) > 60: rev.append(f'packaging: title has {len(chosen)} characters, so the end may be cut off on small screens')
             if q and not set(words(chosen)) & set(words(q)): rev.append('packaging: the title and the driving question share no main word')
             if re.match(r'(?i)\s*(part|episode|ep\.?)\s*\d', chosen): rev.append('packaging: put the series and part number last')
+            elif re.search(r'(?i)\b(part|episode|ep\.?)\s*(\d+|one|two|three|four|five)\b', chosen): rev.append('packaging: the title carries a part number. A stranger may skip it: put it in the description')
+            if re.search(r'(?i)\b(the (full |complete |whole )?(story|history) of|all about|an introduction to|explained)\b', chosen) and '?' not in chosen: rev.append('packaging: the title names a subject. Can it ask one question or make one claim?')
+            if re.search(r'(?i)\b(burn(ed|t)? alive|gruesome|horrific|brutal)\b', chosen): rev.append('packaging: shocking words in the title. If real people died, say it plainly')
         tc = field(p, 'Title claims')
         if not ids(tc) and not blank(chosen): rev.append('packaging: list the claim ids behind the title')
         claims('title', tc); con = re.split(r'^## (Concept \d.*)$', p, flags=re.M); types, subj = [], []
@@ -75,7 +80,7 @@ def main():
                 if blank(field(b, f)): err.append(f'{h}: "{f}" is empty')
             on = field(b, 'Words on image'); w = re.findall(r"[\w'’,]+", on); types.append((re.search(r'\d+', field(b, 'Type')) or [''])[0]); subj.append(field(b, 'Picture shows').lower())
             if not re.fullmatch(r'(?i)none\.?|0', on):
-                if len(w) > 5: rev.append(f'{h}: {len(w)} words on the image')
+                if len(w) > 4: rev.append(f'{h}: {len(w)} words on the image')
                 if words(on) and set(words(on)) <= set(words(chosen)): rev.append(f'{h}: the image repeats the title and adds nothing')
             claims(h, b)
         if len(types) != 3: err.append(f'packaging: {len(types)} thumbnail concepts, not 3')

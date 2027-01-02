@@ -1,0 +1,7 @@
+# The pace of the film. About 150 to 165 words a minute, slower when sentences are short
+shape = wide
+# words a second while speaking
+speed = 3.2
+# seconds of silence between sentences and between paragraphs
+pause = 0.50
+break = 1.20

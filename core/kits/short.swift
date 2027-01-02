@@ -1,0 +1,15 @@
+// ---------- for tall 1080x1920 Shorts and Reels. Keep words between x 60 and 920 and y 480 and 1700: the apps cover the rest
+// break words into lines no wider than w
+func wrapWords(_ s:String,_ f:NSFont,_ w:Double)->[String]{var o=[String](),l="";for q in s.split(separator:" ").map(String.init){let n=l.isEmpty ? q:l+" "+q;if Double((n as NSString).size(withAttributes:[.font:f]).width)>w&&(!l.isEmpty){o.append(l);l=q}else{l=n}};if !l.isEmpty{o.append(l)};return o}
+// the screen hook: big words, readable with the sound off. y is the middle of the block. Show it from the first picture
+func hookText(_ s:String,_ y:Double=1500,_ a:Double=1,_ col:Int=0xFFFFFF,size:Double=104){if a<=0.01{return};var z=size,L=[String]();while true{let f=NSFont(name:"AvenirNext-Heavy",size:z)!;L=wrapWords(s,f,860);let wide=L.map{Double(($0 as NSString).size(withAttributes:[.font:f]).width)}.max() ?? 0;if (L.count<=3&&wide<=860)||z<44{break};z-=4}
+ C.saveGState();C.setShadow(offset:.zero,blur:34,color:rgb(0x000000,0.9*a));for (i,l) in L.enumerated(){txt(l,CGFloat(z),"Heavy",midX-50,y+(Double(L.count)/2-Double(i))*z*1.12-z*1.05,.c,a,kern:0,col:nsc(col))};C.restoreGState()}
+// a wide 1920x1080 drawing in a tall video: fills the height and shows the strip around cx, so shots from a film can be used again. Draw words outside it, or they are cut off
+func slice(_ cx:Double=960,_ z:Double=1,_ f:()->Void){let k=frameH/1080*z,o=(frameW,frameH,midX,midY);C.saveGState();C.translateBy(x:midX,y:midY);C.scaleBy(x:k,y:k);C.translateBy(x:-cx,y:-540);(frameW,frameH,midX,midY)=(1920,1080,960,540);f();(frameW,frameH,midX,midY)=o;C.restoreGState()}
+// the spoken words, a few at a time, with the word being said in colour. Off unless a scene calls it
+struct Spoken{let a:Double,b:Double,w:[String]}
+let spokenParts:[Spoken]={guard let s=try? String(contentsOfFile:"words.txt",encoding:.utf8) else{return []};var o=[Spoken]();for l in s.split(separator:"\n"){let q=l.split(separator:"\t").map(String.init);if q.count==3{o.append(Spoken(a:Double(q[0])!,b:Double(q[1])!,w:q[2].split(separator:" ").map(String.init)))}};return o}()
+func spokenWords(_ y:Double=640,_ col:Int=0xFFC46A,size:Double=72){guard let p=spokenParts.last(where:{TT>=$0.a-0.05}),TT<p.b+0.15 else{return};let f=NSFont(name:"AvenirNext-Heavy",size:size)!,sp=Double((" " as NSString).size(withAttributes:[.font:f]).width)
+ let n=p.w.map{Double($0.count)+1.5},tot=n.reduce(0,+);var acc=0.0,now=0;for (i,c) in n.enumerated(){if TT>=p.a+(p.b-p.a)*acc/tot{now=i};acc+=c}
+ let W2=p.w.map{Double(($0 as NSString).size(withAttributes:[.font:f]).width)};var rows=[[Int]](),cur=[Int](),x=0.0;for i in p.w.indices{if x+W2[i]>860&&(!cur.isEmpty){rows.append(cur);cur=[];x=0};cur.append(i);x+=W2[i]+sp};rows.append(cur)
+ C.saveGState();C.setShadow(offset:.zero,blur:22,color:rgb(0x000000,0.95));for (r,R) in rows.enumerated(){var X=midX-50-(R.map{W2[$0]}.reduce(0,+)+sp*Double(R.count-1))/2;for i in R{txt(p.w[i],CGFloat(size),"Heavy",X,y-Double(r)*size*1.15,.l,1,kern:0,col:nsc(i==now ? col:0xFFFFFF));X+=W2[i]+sp}};C.restoreGState()}

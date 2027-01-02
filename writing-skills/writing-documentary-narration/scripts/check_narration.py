@@ -32,7 +32,7 @@ def load_say(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('path', nargs='?', default='.'); ap.add_argument('--part', type=int)
-    ap.add_argument('--minutes', type=float, help='target length'); ap.add_argument('--wpm', type=int, default=140)
+    ap.add_argument('--minutes', type=float, help='target length'); ap.add_argument('--wpm', type=int, default=160)
     ap.add_argument('--names', action='store_true', help='also list names with no entry in say.txt')
     ap.add_argument('--phrases', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'phrases-to-cut.md'))
     a = ap.parse_args()
@@ -145,6 +145,17 @@ def main():
                 review.append((starts[i][1], 'flat rhythm', 'four sentences in a row have the same length', starts[i][2]))
         rows.append((num, title, w, len(lens), w / max(1, len(lens)), max(lens or [0]))); total += w
 
+    # --- the first 30 seconds of the film ---
+    if chosen and chosen[0][0] == 1 and chosen[0][2]:
+        n0 = chosen[0][2][0][0]; S = [s for _, x in chosen[0][2] for s in split(x)]; w = 0; head = []
+        for s in S:
+            if w >= 80: break
+            head.append(s); w += len(words(s))
+        h = ' '.join(head)
+        month = '(january|february|march|april|may|june|july|august|september|october|november|december)'
+        if re.match(rf'(?i)(it (is|was) )?(in|on|by)?\s*(the\s+)?((early|late|spring|summer|autumn|winter|morning|evening|night)\s+(of|in)\s+)?([a-z\-]+\s+(of\s+)?)?({month}\b|(1[0-9]|20)\d\d\b)', S[0]): review.append((n0, 'opening', 'opens on a date. Open on one person or object in one moment', S[0]))
+        if re.search(r'(?i)press conference|(today|in this (video|film|episode)),? (we|i)\b|^(welcome|hello|hi)\b|since the dawn|for (centuries|thousands of years)', h): review.append((n0, 'opening', 'announcement or background in the first 30 seconds', h))
+        if '?' not in h: review.append((n0, 'opening', 'no question in about the first 80 words. Ask it, or make sure the puzzle is unmistakable', h))
     # --- report ---
     def show(name, items):
         print(f'\n{name}: {len(items)}')
@@ -154,7 +165,7 @@ def main():
     print(f'{nar}\n\n{"Part":<6}{"Words":>6}{"Sent.":>7}{"Avg":>6}{"Max":>5}  Title')
     for num, title, w, k, av, mx in rows: print(f'{num:<6}{w:>6}{k:>7}{av:>6.1f}{mx:>5}  {title}')
     print(f'{"Total":<6}{total:>6}{n_sent:>7}{total/max(1,n_sent):>6.1f}{max([r[5] for r in rows] or [0]):>5}  {long25} sentences over 25 words')
-    print('Minutes, pauses included: ' + ', '.join(f'{total/x:.1f} at {x} wpm' for x in (130, 140, 150, 170)))
+    print('Minutes, pauses included: ' + ', '.join(f'{total/x:.1f} at {x} wpm' for x in (140, 150, 160, 170)))
     if a.minutes:
         want = a.minutes * a.wpm; diff = 100 * (total - want) / want
         print(f'Target {a.minutes:g} min at {a.wpm} wpm = {want:.0f} words. This is {diff:+.0f}%.')

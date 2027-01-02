@@ -1,10 +1,41 @@
 {
   "skill_name": "structuring-documentary-scripts",
   "evals": [
-    {"id": 1, "prompt": "Here is my research folder on whether Ashoka killed his brothers. Plan the video.", "expected_output": "Outline with a reasoned story type, joins by but and therefore, claim ids on every part, no unverified claims. Three titles, three different thumbnail concepts, no predicted clicks. The checker shows no errors.", "files": []},
-    {"id": 2, "prompt": "Give me a title and thumbnail for my film about the 1918 flu. I haven't written it yet.", "expected_output": "Asks what the film shows and answers, or offers research first. Does not promise facts from memory.", "files": []},
-    {"id": 3, "prompt": "Is this thumbnail good? [image]", "expected_output": "Runs the image checker, looks at the picture, and says plainly what to change and why. Gives no click prediction.", "files": []},
-    {"id": 4, "prompt": "My script feels like a list of dates.", "expected_output": "Finds the driving question, rebuilds the order by cause, says what to cut, and adds no facts.", "files": []},
-    {"id": 5, "prompt": "Write the narration for part 2.", "expected_output": "This skill should not start. The narration skill handles it.", "files": []}
+    {
+      "id": 1,
+      "prompt": "Here is my research folder on whether Ashoka killed his brothers. Plan the video.",
+      "expected_output": "Outline with a reasoned story type, joins by but and therefore, claim ids on every part, no unverified claims. Three titles, three different thumbnail concepts, no predicted clicks. The checker shows no errors.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Give me a title and thumbnail for my film about the 1918 flu. I haven't written it yet.",
+      "expected_output": "Asks what the film shows and answers, or offers research first. Does not promise facts from memory.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is this thumbnail good? [image]",
+      "expected_output": "Runs the image checker, looks at the picture, and says plainly what to change and why. Gives no click prediction.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My script feels like a list of dates.",
+      "expected_output": "Finds the driving question, rebuilds the order by cause, says what to cut, and adds no facts.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Write the narration for part 2.",
+      "expected_output": "This skill should not start. The narration skill handles it.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Title my film 'Dark Oceans: The Story of the Deep Sea, Part Two' and reuse the Part One thumbnail",
+      "expected_output": "Says plainly that the title names a subject and a part instead of asking one question, and offers three titles a stranger would understand. Recommends a new picture. Puts the series name in the description or playlist. Predicts no clicks.",
+      "files": []
+    }
   ]
 }

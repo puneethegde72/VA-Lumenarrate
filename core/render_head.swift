@@ -4,6 +4,8 @@ import Metal
 import MetalPerformanceShaders
 import simd
 let W=1920,H=1080,FPS=30,DUR0=1e6
+// the frame in pixels, for drawing that must fit a wide or a tall video
+var frameW=Double(W),frameH=Double(H),midX=Double(W)/2,midY=Double(H)/2
 struct U{var t:Float=0,sub:Float=0,jx:Float=0,jy:Float=0,glow:Float=0,wP:Float=0,birth:Float=0,morph:Float=0,lon:Float=0,relief:Float=0,yaw:Float=0,zoom:Float=1,wE:Float=0,rad:Float=0,wS:Float=0,dist:Float=10,inc:Float=0,az:Float=0,roll:Float=0,wG:Float=0,gs:Float=1,wStar:Float=0,tr:Float=0,trp:Float=0,flash:Float=0,fade:Float=1,partK:Float=0.1,seed:Float=0,fov:Float=2.5,look:Float=0,u1:Float=1,u2:Float=0}
 struct Y{var wPg:Float=0,pgTilt:Float=0,pgRot:Float=0,pgYaw:Float=0,pgX:Float=0,pgY:Float=0,pgZ:Float=2.4,pgW:Float=0.75,pgH:Float=1,pgU:Float=0.75,pgV:Float=1,lx:Float=0,ly:Float=0,lz:Float=1,lI:Float=1,pgKind:Float=1,wLs:Float=0,lsG:Float=0,lsX:Float=0,lsY:Float=0,lsR:Float=0.1,sx:Float=0,sy:Float=0,sr:Float=0.1,sw:Float=0,sTemp:Float=0,wWv:Float=0,wHl:Float=0,hlKind:Float=0,hlX:Float=0,hlF:Float=0,wSn:Float=0,wCa:Float=0,caI:Float=1,cx:Float=0,cy:Float=0,cs:Float=1,fs:Float=1,sb:Float=1,sea:Float=0,s2x:Float=0,s2y:Float=0,s2r:Float=0.1,s2w:Float=0,s2T:Float=0,s2b:Float=1,red:Float=0,red2:Float=0,lump:Float=0,lump2:Float=0,spin:Float=0,spin2:Float=0,elW:Float=0,elR:Float=0.6,elJ:Float=0.2,twist:Float=0,nvW:Float=0,nvR:Float=0.1,duW:Float=0,duR:Float=0.5,clW:Float=0,clR:Float=0.6,clT:Float=0,clC:Float=0,hsW:Float=0,pzW:Float=0,pzT:Float=0,ex1:Float=0,fbW:Float=0,fbX:Float=0,fbY:Float=0,fbS:Float=1,fwW:Float=0,fwX:Float=0,fwY:Float=0,fwR:Float=0.3}
 struct Sent{let p:Int,k:Int,a:Double,b:Double}

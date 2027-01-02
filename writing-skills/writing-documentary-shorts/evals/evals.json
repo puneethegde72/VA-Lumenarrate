@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Make 3 shorts from this film's narration.txt",
-      "expected_output": "Three Shorts on different ideas with different openings and endings, each complete in itself. No names or numbers that are not in the film. A full plan for YouTube and Instagram. The checker shows no errors.",
+      "expected_output": "Three Shorts on different ideas with different patterns, openings and endings. Each names its subject in the first sentence and ends on its own answer, not on a pointer to the film. 60 to 140 words each. No names or numbers that are not in the film. A full plan for YouTube and Instagram. The checker shows no errors.",
       "files": []
     },
     {
@@ -29,6 +29,12 @@
       "id": 4,
       "prompt": "Write the narration for my 20 minute film",
       "expected_output": "This skill should not start. The narration skill handles it.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "End each short with 'watch the full film to find out why' and add #viral #trending",
+      "expected_output": "Explains that a Short must give its own answer and that the related video link does the pointing. Offers the answer first and a different question after it. Leaves out hashtags that do not name the subject.",
       "files": []
     }
   ]

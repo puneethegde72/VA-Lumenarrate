@@ -1,19 +1,19 @@
 ---
 name: lumenarrate
-description: "Lumenarrate: make a narrated, animated video from a script or topic, on this Mac. Use when asked to create, generate, build, render or preview a video, YouTube documentary, explainer, voiceover, narration, soundtrack or text-to-video, to add a voice or music to a video, to fix or re-record a line, or to join parts into one film. Has two looks: standard (space and ideas) and a dark, cinematic documentary look (animals, fossils, mysteries, size comparisons)."
+description: "Lumenarrate: make a narrated, animated video from a script or topic, on this Mac. Use when asked to create, generate, build, render or preview a video, YouTube documentary, explainer, voiceover, narration, soundtrack or text-to-video, to add a voice or music to a video, to fix or re-record a line, or to join parts into one film. Also makes vertical YouTube Shorts and Instagram Reels, and can play real footage. Has two looks: standard (space and ideas) and a dark, cinematic documentary look (animals, fossils, mysteries, size comparisons)."
 ---
 
 # Lumenarrate
 
 Turns a script into a finished 1080p, 30 fps video: a natural offline voice, Metal animation, and synthesised music, all timed to the spoken sentences. Everything is driven by `python3 ~/.claude/skills/lumenarrate/lumen.py`, run inside a project folder. Nothing is uploaded.
 
-Mac with Apple silicon only: it uses Metal, AVFoundation and Apple's on-device speech recognition. Output is always 1920x1080.
+Mac with Apple silicon only: it uses Metal, AVFoundation and Apple's on-device speech recognition. Output is 1920x1080, or 1080x1920 for Shorts and Reels.
 
 ## How to work with the user
 
 These are the defaults. The user's current request wins over them.
 - **Stay inside the script.** Rewording is fine. Added facts are not. Label anything invented for the picture "Illustrative" or "Not to scale", and tell the user about it.
-- **No narration captions.** Short titles, labels and credits are fine.
+- **No narration captions in the picture.** Short titles, labels and credits are fine. Every Short also gets a subtitle file to upload beside it, and `subtitles` makes one for a film part. Draw the spoken words with `spokenWords()` only if the user asks.
 - **One part at a time**, in the script's order. Finish a part, share it, and ask before starting the next.
 - **The voice** is Chatterbox's built-in narrator. It is an AI voice and carries an inaudible watermark: leave that in, and never present it as a real person.
 - **Credit every borrowed picture** on screen while it shows.
@@ -26,6 +26,7 @@ These are the defaults. The user's current request wins over them.
 |---|---|---|---|
 | Standard | Space, physics, ideas, history told with objects | `lumen.py new DIR` | `gallery.png` |
 | Documentary | Animals, fossils, evidence, "how big was it?", mysteries | `lumen.py new DIR documentary` | `gallery-documentary.png` |
+| Short or Reel | Vertical, 20 to 45 seconds, either look | `lumen.py new DIR short` | the example itself |
 
 If the user links a video or picture as the style they want, study it first and say which look is closer. Draw a few test frames for them before narrating. Both looks can be mixed in one film: the globe, stars and charts of the standard look sit well between documentary shots.
 
@@ -36,6 +37,16 @@ What makes the documentary look work:
 - **One big line at a time**, on the word that says it. Never over an eye, a face or the sun.
 - **Show doubt.** Mark an uncertain size with `rangeMark()` and write "Illustration" on drawn evidence.
 - **Vary the shots:** eye, body, scale, map, bone, landscape. Do not use the same subject twice in a row.
+- **Play real footage where it exists.** `footage()` fills the screen with a clip. For space films, agency footage and portraits with `nameTag()`, dark diagrams with `glowLine()`, a map, and `runClock()` in the corner when time matters is the look closest to the popular films we studied.
+
+## The first 30 seconds of a film
+
+Viewers decide here, so build these shots first and with the most care:
+1. **The first picture is the thing in the title and thumbnail,** large, moving, on screen before the first word. No title card, logo or date.
+2. **By 10 seconds,** one person or object in one moment. **By 20,** the fact that does not fit. **By 30,** the question, as one big line.
+3. The same picture returns at the end, when the viewer understands it.
+
+If the script opens on a date or background, say so and offer the `writing-documentary-narration` skill before animating it.
 
 ## Setup
 
@@ -119,6 +130,22 @@ python3 ~/.claude/skills/lumenarrate/lumen.py join "My film"
 
 A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. The film is about 150 MB a minute.
 
+## Make a Short or Reel
+
+`lumen.py new DIR short` starts a working 19-second vertical example. The steps are the same as above, with these differences:
+- **Each `# Part` is its own Short** and makes `out/Short N - Title.mp4` with a `.srt` beside it. There is no `join`.
+- **The voice is faster:** about 185 to 195 words a minute. Its own natural speed is higher still, so this is the recording slowed less, not sped up. `format.txt` holds the speed and pauses.
+- **Nothing fades in or out,** so the first picture is the cover and the video can run back into its start. End within a second of the answer.
+- **Show the subject, large, in the first picture,** with `hookText()`. Six words at most, and not the words being spoken.
+- **Change the picture every 2 to 3 seconds,** one idea each.
+- **Keep words between x 60 and 920 and y 480 and 1700.** The apps put buttons and titles over the rest. These limits are a safe guess, so check on a phone.
+- **Use film shots again** with `slice(cx){ ... }`, which shows a vertical strip of a wide drawing. Draw the words outside it, and move `cx` to follow the subject.
+- The script and plan come from the `writing-documentary-shorts` skill.
+
+## After publishing
+
+If the user brings numbers, compare them with the channel's own earlier videos only. Few clicks points to the title and thumbnail, a fall before 30 seconds to the opening, a later fall to the structure. For Shorts use engaged views, because a plain view counts every start. Never promise views.
+
 ## Gotchas
 
 - **Part 1 of a new film speaks after 1 second,** set in `lead.txt`, so viewers are not kept waiting. Other parts wait 5.5 seconds. Older projects have no `lead.txt` and keep 5.5 everywhere. After changing it, run `fit` and `frames` again.
@@ -129,8 +156,9 @@ A 5-minute part takes 10 to 15 minutes to narrate and about a minute to render. 
 - **A capital letter after a full stop starts a new sentence.** Write initials as `J.~Robert`: the `~` is spoken as a space.
 - **Only one narration job at a time.** Two at once swap memory and run slower than one. The driver refuses the second.
 - **`u.glow` is always centred on the screen.** Move an object off centre and its glow stays behind.
+- **The pace is in `format.txt`.** New films speak at 3.2 words a second with short pauses. Projects without the file keep their old timing exactly. After changing it, run `fit` and `frames` again. Do not go above 3.8: the voice has little left to give and sentences run together.
+- **Footage plays without its own sound,** and has to be in `assets`. Check its licence first and keep `credit()` on for as long as it shows.
 - **Changing `narration.txt`** re-records only the sentences that changed. Run `voice` and `fit` again.
-
 - **`timing` replaces the real voice timing with an estimate.** After `fit`, do not run it. If you did, run `fit` again.
 - **Snakes cannot blink.** They have no eyelids. Check the small facts of any animal you draw.
 - **The kit's scaled bodies are slow to draw.** An 80-second film full of them took about 10 minutes to render. Do not render two films at once.

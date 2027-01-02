@@ -23,20 +23,21 @@ Turn checked facts into one clear story, and fix the title, thumbnail, opening a
 | New outline | `research/dossier.md` and `claims.csv`, or the user's sources | Offer the `researching-documentary-facts` skill. Do not outline from memory |
 | Fix a weak script | The script | Work from it. Do not add facts |
 | Titles or thumbnails only | The script or outline | Ask what the film shows and answers |
-| Review an image | The image and its title | Do step 8 only |
+| Review an image | The image and its title | Do step 9 only |
 
-Also look for `channel/film_log.md`, the user's last films, and the target length. If there is no length, assume 18 to 20 minutes and say so.
+Also look for `channel/film_log.md`, the user's last films, and the target length. If there is no length, assume 10 to 14 minutes for a channel under 100,000 subscribers and 16 to 20 for a larger one, and say so. Choose the length the story needs: never stretch it.
 
 ## Steps
 
-1. **Write the story in one sentence:** this is the situation, AND this is true, BUT this problem appeared, THEREFORE this happened.
-2. **Lock the promise.** Fill in the six lines under "The promise". If the final answer does not answer the title, change one of them now.
-3. **Choose a story type** from [references/story-types.md](references/story-types.md), and say why it fits this material. Compare with the last three films. If the shape is the same, change it or give a reason.
-4. **Lay out the beats.** Join each to the next with "but" or "therefore". Where only "and then" fits, cut it, move it, or find the real link in the claim log.
-5. **Group the beats into parts.** Four to seven middle parts suit most 15 to 25 minute films. Each has a viewer's question, a complication, a partial answer, and a line that leads on. Each partial answer matters: questions with no answers tire people.
-6. **Set the word budget.** Films made with Lumenarrate run at about 130 to 140 words per minute, pauses included, so 20 minutes is about 2,600 to 2,800 words. If the user's finished films show another pace, use that.
-7. **Write the packaging brief** with [references/packaging-rules.md](references/packaging-rules.md): three titles, and three thumbnail concepts of different kinds.
-8. **Check.**
+1. **Name the idea.** Read [references/what-worked.md](references/what-worked.md) and say which of its five ideas this film is: the last minutes, a belief that is wrong, extreme scale, you are in it, or a complete set. If it is none of them, say what would make a stranger choose it. A subject ("the story of black holes") is not an idea.
+2. **Write the story in one sentence:** this is the situation, AND this is true, BUT this problem appeared, THEREFORE this happened.
+3. **Lock the promise.** Fill in the six lines under "The promise". If the final answer does not answer the title, change one of them now.
+4. **Choose a story type** from [references/story-types.md](references/story-types.md), and say why it fits this material. Compare with the last three films. If the shape is the same, change it or give a reason.
+5. **Lay out the beats.** Join each to the next with "but" or "therefore". Where only "and then" fits, cut it, move it, or find the real link in the claim log.
+6. **Group the beats into parts.** Three to five middle parts suit a 10 to 14 minute film, four to seven a longer one. Each has a viewer's question, a complication, a partial answer, and a line that leads on. Each partial answer matters: questions with no answers tire people.
+7. **Set the word budget.** New Lumenarrate projects run at about 150 to 165 words per minute, pauses included, so 12 minutes is about 1,900 words. Projects without a `format.txt` keep the older pace of 130 to 145. For a calm or sad film, go slower on purpose.
+8. **Write the packaging brief** with [references/packaging-rules.md](references/packaging-rules.md): three titles, and three thumbnail concepts of different kinds.
+9. **Check.**
 
    ```bash
    python3 ~/.claude/skills/structuring-documentary-scripts/scripts/check_outline.py FILM_FOLDER
@@ -49,16 +50,17 @@ Also look for `channel/film_log.md`, the user's last films, and the target lengt
    ```
 
    Look at the preview yourself. The script reads size and text. It cannot see whether the picture makes sense.
-9. **Present the plan and ask for a yes** on the outline, the title and the first thumbnail concept.
+10. **Present the plan and ask for a yes** on the outline, the title and the first thumbnail concept.
 
 ## The promise
 
 | Line | Rule |
 |---|---|
 | Title promise | What a stranger expects to learn |
-| First image and line | Shows that thing at once: an object, action or odd fact, not a date or a title card |
-| Driving question | Shares a main word with the title. Asked by about 15 seconds, and why it matters by about 30 |
-| Final answer | One plain sentence that answers that question |
+| First image and line | By 10 seconds: one person or object in one moment. Not a date, a press conference, background or a title card |
+| What we know and they do not | By 20 seconds: the hidden danger, or the fact that does not fit |
+| Driving question | By 30 seconds: one question. Shares a main word with the title |
+| Final answer | One plain sentence that answers that question, held for the last part. Name that part so viewers see the answer is there |
 | Last image | The opening image again, now understood differently |
 | Next question | For another film, raised only after the answer |
 
@@ -66,12 +68,12 @@ The seconds are a writing plan, not a YouTube threshold.
 
 ## Vary the films
 
-YouTube does not pay for templated storylines, and its spam policy covers mass-produced, repetitive videos ([monetization](https://support.google.com/youtube/answer/1311392?hl=en), [spam](https://support.google.com/youtube/answer/2801973?hl=en)). More importantly, a story shape should come from its material. So each outline states:
+The patterns above are for choosing an idea, not for repeating one film. YouTube does not pay for templated storylines, and its spam policy covers mass-produced, repetitive videos ([monetization](https://support.google.com/youtube/answer/1311392?hl=en), [spam](https://support.google.com/youtube/answer/2801973?hl=en)). More importantly, a story shape should come from its material. So each outline states:
 - how it differs from the last three films
 - the film's own argument in one sentence, which the user writes or approves. Only the user can turn `no` into `yes`
 - three original elements, such as a comparison of sources, a calculation, a diagram or a close reading
 
-If `channel/film_log.md` exists, read it. If not, offer to start one with a row per film: title, question, story type, opening, ending, thumbnail concept, and what was learned.
+If `channel/film_log.md` exists, read it. If not, offer to start one with a row per film: title, idea, question, story type, opening, ending, thumbnail concept, and after a week its click rate, share still watching at 30 seconds, average percentage watched, and what was learned.
 
 ## Output
 
@@ -81,6 +83,7 @@ Save in the film's `structure` folder. Do not overwrite an existing file without
 
 ```markdown
 # Outline: [working title]
+Idea: [one of the five], because ...
 Story sentence: ... AND ... BUT ... THEREFORE ...
 Driving question:
 Final answer:
@@ -133,6 +136,7 @@ Why it may work: [a reason, not a number]
 ## Gate
 
 - [ ] The checker shows no ERROR.
+- [ ] A stranger who has never seen the channel understands the title, and it asks one question or makes one claim.
 - [ ] The title question has a one-sentence answer, and the last part gives it.
 - [ ] Every "because" and "therefore" rests on a claim row.
 - [ ] The main answer uses facts the viewer has already met.
@@ -143,3 +147,10 @@ Why it may work: [a reason, not a number]
 ## Finish with a short report
 
 The story in one sentence, the title you recommend and why, the three concepts in a line each, what you cut, and facts still needed. Ask for a yes. Then offer the `writing-documentary-narration` skill.
+
+## After the film is out
+
+When the user brings numbers, a week or more after publishing:
+- Compare with the channel's own films only: click rate (the idea, title and thumbnail), the 30-second mark (the opening), average percentage watched (the structure).
+- Say which one is weakest and change that first. One film proves little, so look for the same sign in two or three.
+- **If a film does far better than the rest, plan a second one on the same subject next,** with a new question. Channels in the study followed a hit within weeks. Do not remake the same film.

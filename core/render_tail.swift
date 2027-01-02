@@ -25,9 +25,9 @@ func encode(_ real:Double,_ outs:[MTLTexture],_ cb:MTLCommandBuffer){let t=desig
  bl1.encode(commandBuffer:cb,sourceTexture:hdr,destinationTexture:b1);bl2.encode(commandBuffer:cb,sourceTexture:hdr,destinationTexture:b2)
  for (i,o) in outs.enumerated(){let e=cb.makeComputeCommandEncoder()!;e.setComputePipelineState(pComp);for(k,x) in [o,hdr,b1,b2,sg>0.4 ? ehtB:eht8,ov[i]].enumerated(){e.setTexture(x,index:k)};e.setBytes(&u,length:MemoryLayout<U>.stride,index:0);e.setBytes(&x,length:MemoryLayout<X>.stride,index:2);e.dispatchThreads(full,threadsPerThreadgroup:grp);e.endEncoding()}}
 let args=CommandLine.arguments
-if args[1]=="sheet"{let ts=args.dropFirst(3).map{a->Double in let p=a.split(separator:"/");return p.count==3 ? A(Int(p[0])!,Int(p[1])!)+(B(Int(p[0])!,Int(p[1])!)-A(Int(p[0])!,Int(p[1])!))*Double(p[2])!:Double(a)!};let rows=(ts.count+2)/3;let sc=ctx(1920,rows*360);var gpu=0.0
+if args[1]=="sheet"{let ts=args.dropFirst(3).map{a->Double in let p=a.split(separator:"/");return p.count==3 ? A(Int(p[0])!,Int(p[1])!)+(B(Int(p[0])!,Int(p[1])!)-A(Int(p[0])!,Int(p[1])!))*Double(p[2])!:Double(a)!};let cols=W<H ? 6:3,cw=1920/cols,ch=cw*H/W,rows=(ts.count+cols-1)/cols;let sc=ctx(1920,rows*ch);var gpu=0.0
  for (i,t) in ts.enumerated(){let o=tex(W,H,.rgba8Unorm);let cb=q.makeCommandBuffer()!;encode(t,[o],cb);cb.commit();cb.waitUntilCompleted();if let e=cb.error{print(e)};gpu=max(gpu,cb.gpuEndTime-cb.gpuStartTime)
-  let c=ctx(W,H);o.getBytes(c.data!,bytesPerRow:W*4,from:MTLRegionMake2D(0,0,W,H),mipmapLevel:0);sc.interpolationQuality = .high;sc.draw(c.makeImage()!,in:CGRect(x:(i%3)*640,y:(rows-1-i/3)*360,width:640,height:360))}
+  let c=ctx(W,H);o.getBytes(c.data!,bytesPerRow:W*4,from:MTLRegionMake2D(0,0,W,H),mipmapLevel:0);sc.interpolationQuality = .high;sc.draw(c.makeImage()!,in:CGRect(x:(i%cols)*cw,y:(rows-1-i/cols)*ch,width:cw,height:ch))}
  try! NSBitmapImageRep(cgImage:sc.makeImage()!).representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:args[2]));print("sheet ok, slowest frame gpu",gpu,"land dots",dots.count);exit(0)}
 class Out{let w:AVAssetWriter,i:AVAssetWriterInput,ad:AVAssetWriterInputPixelBufferAdaptor
  init(_ p:String){let u=URL(fileURLWithPath:p);try? FileManager.default.removeItem(at:u);w=try! AVAssetWriter(outputURL:u,fileType:.mp4)
