@@ -6,7 +6,7 @@ Do one pass per row. Looking for everything at once misses things. YouTube polic
 |---|---|---|
 | Fact | Does every name, number, date, cause, "first" and "only" match a source? | Any line is unsupported |
 | Certainty | Is each line as sure as its source, and no surer? | Any line is stronger |
-| Promise | Do the first 70 words show the promise and ask the question? Does the last part answer it? | Either is missing |
+| Promise | Do the first 80 words show one person or object, give the thing that does not fit, and ask the question? Does the last part answer it? | Either is missing |
 | Ear | Read aloud at real speed, does it flow? A person should do this | Repeated stumbles |
 | Stranger | Could someone new say what the question and the answer were? | No |
 | People | Are the dead and their families shown as people first, with no invented thoughts or suffering? | Any "no" |
