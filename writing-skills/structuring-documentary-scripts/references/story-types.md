@@ -9,6 +9,9 @@ Professional practice and judgement, not tested formulas. Choose from the materi
 | **Open question** | Which reading is right? | Why it matters, best case for each, the test that could decide | False balance. Pretending there is an answer |
 | **Myth against evidence** | Did it really happen? | The famous version, who told it and why, what survives from the time, what we can fairly say | Sneering at the story. Replacing one certainty with another |
 | **Life** | What did they want, and what did it cost? | Want, obstacle, choice, price | Invented thoughts. Cradle-to-grave order |
+| **Minute by minute** | What happened in the last hours, and what could those people not know? | One moment, what we know and they did not, the clock, back for one or two causes only, the event, what the evidence shows | Turning victims into suspense. Say early that they died. The question is what, how or why, never who lives |
+| **Scale ladder** | How big, far or old can it get? | Something familiar, then steps that each make the last look small, then what it means for us | Numbers without comparisons. Steps that feel the same |
+| **You are there** | What would it do to you? | One place or danger at a time, each worse in a different way | Real victims. Guesses told as facts |
 | **Spiral** | What was really going on here? | One event or object, seen again with a new layer each time | Repeating without new meaning |
 
 ## When viewers know the ending

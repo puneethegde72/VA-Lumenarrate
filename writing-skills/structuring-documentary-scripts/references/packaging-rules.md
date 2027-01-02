@@ -4,14 +4,16 @@ YouTube points were checked on 30 December 2026. "Tested" means a study found it
 
 ## Titles
 - Name the subject in words a stranger knows, and leave one real question open. Tested on news headlines: very vague and very complete headlines both lost clicks ([study](https://doi.org/10.1038/s41598-024-81575-9)).
-- Important words first. Series name and part number last ([YouTube](https://support.google.com/youtube/answer/12340300)).
+- One question or one claim, clear to someone who does not know the channel or the series. "What did the tape show?" is one. "The Story of Black Holes, Part One" is a label.
+- Leave "Part One" and the series name out of the title. Put them in the description or a playlist. If one must stay, it goes last ([YouTube](https://support.google.com/youtube/answer/12340300)).
 - Make the three options different in idea, not in wording.
 - For history, you can hold back more. For science, name the puzzle clearly and hold back only the answer. This rests on one small study, so test it.
 - About 60 characters or fewer shows better on small screens (judgement).
+- Say what is known, in plain words, about people who died. No "burned alive", no joke, no tease.
 - No "you won't believe", no invented urgency, nothing the film does not answer.
 
 ## The thumbnail's job
-The picture should match the title. The words on it should add something the title does not say. A study of 10,098 videos supports both ([abstract](https://doi.org/10.2139/ssrn.7543822)). Faces, shocked looks, arrows and yellow appeared about equally on hits and ordinary videos ([vendor data](https://1of10.com/research/youtube-thumbnails)), so use them only when the story needs them.
+The title asks, and the thumbnail shows the object. In the films we studied that usually meant one thing seen clearly and two to four words that the title does not use. The words should add something: a study of 10,098 videos supports both ([abstract](https://doi.org/10.2139/ssrn.7543822)). Faces, shocked looks, arrows and yellow appeared about equally on hits and ordinary videos ([vendor data](https://1of10.com/research/youtube-thumbnails)), so use them only when the story needs them.
 
 Write the film's puzzle in one sentence, then ask what a camera could show.
 
@@ -40,10 +42,10 @@ Use different types, or different subjects. Three colours of one idea teach noth
 ## Build rules
 - 16:9, 3840 x 2160 preferred, never under 1280 x 720 ([size](https://support.google.com/youtube/answer/72431?hl=en), [tests](https://support.google.com/youtube/answer/13861714?hl=en)).
 - One main subject, no more than about three objects (judgement, with some study support).
-- Zero to five words. Main letters at least 12% of the height, nothing under 8% (judgement).
+- Zero to four words. Main letters at least 12% of the height, nothing under 8% (judgement).
 - Bottom-right 35% by 30% clear, for the time stamp (judgement, from measured pages).
 - Commit to bright and colourful, or dark and muted.
-- Do not repeat one portrait across a series: episodes then look the same.
+- Make a new picture for every film. Two parts of a series with the same thumbnail look like one video, and people who saw the first will pass the second.
 - Keep one font family and text position across the channel, so films look related while pictures differ.
 - Avoid neon, glossy, warped images that look AI-made. Check uniforms, flags, dates and scale.
 - Label invented scenes honestly inside the film. A thumbnail must not pass an invented scene off as evidence.
