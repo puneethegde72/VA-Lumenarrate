@@ -1,6 +1,6 @@
 ---
 name: writing-documentary-shorts
-description: Turns a finished science or history documentary into scripts and a publishing plan for YouTube Shorts and Instagram Reels, with spoken and on-screen hooks, a payoff, a pointer to the full film, titles, captions and cover text. Use when the user asks for Shorts, Reels, clips or vertical videos from a film or script, wants to promote a new video, or asks for a Short hook, Reel caption or cover text for a science or history topic. Works from a finished script or checked facts. Text only. Does not research new facts, write the full film's narration, record a voice or render video.
+description: Turns a finished science or history documentary into scripts and a publishing plan for YouTube Shorts and Instagram Reels, with spoken and on-screen hooks, a complete payoff, titles, captions and cover text. Use when the user asks for Shorts, Reels, clips or vertical videos from a film or script, wants to promote a new video, or asks for a Short hook, Reel caption or cover text for a science or history topic. Works from a finished script or checked facts. Text only: Lumenarrate then makes the vertical video. Does not research new facts, write the full film's narration, record a voice or render video.
 ---
 
 # Writing documentary Shorts
@@ -12,7 +12,7 @@ Find the few moments in a film that work alone, and turn each into one short ver
 1. **Add no facts.** Use the finished script, the claim log or the sources the user gives. A new fact needs a source first. Offer the `researching-documentary-facts` skill.
 2. **Keep the certainty.** Short sentences tempt you to drop "probably" and "investigators said". Keep them.
 3. **One idea per Short.** If it needs background, it is the wrong idea or two Shorts.
-4. **Complete the answer.** Raise a question and answer it here. Then point to a different question that the film answers.
+4. **Complete the answer, and end on it.** Raise a question and answer it here. Never say "see the full film" in place of an answer. The link to the film belongs in YouTube's related video field.
 5. **Make each one different.** Do not repeat one opening, ending or shape across the set. YouTube's spam policy covers repetitive, mass-produced videos.
 6. **Predict nothing.** No promised views, reach or virality, and no scores out of ten. They would be guesses.
 7. **Treat deaths and tragedy plainly.** Never use a death as the hook's joke, tease or cliffhanger.
@@ -33,12 +33,13 @@ If the user has real comments, retention graphs or search terms, use them to cho
 2. **Test each moment.** Keep it only if every answer is yes:
    - Would a stranger understand it with no background?
    - Is there something odd, surprising or human in it?
-   - Can it be fully answered in 90 to 130 words?
+   - Can it be fully answered in 60 to 140 words?
+   - Does it fit one of the patterns in [references/what-worked.md](references/what-worked.md), or is it stranger than all of them?
    - Is there something to look at?
    - Does the script support it as it stands?
-3. **Choose the set and show it to the user** in a small table: hook, question, surprise, and what it points to. For a small request, go straight on.
+3. **Choose the set and show it to the user** in a small table: pattern, hook, question, surprise and answer. For a small request, go straight on.
 4. **Fill in the five parts of the formula, then write the script from them.** Add only the background needed to follow it.
-5. **Write the screen hook** and first frame. It should add to the spoken hook, not repeat it. The first picture must make sense with the sound off, so put the strange thing on screen from the start, with no title card or fade from black.
+5. **Write the screen hook** and first frame. It should add to the spoken hook, not repeat it. The first picture must make sense with the sound off, so put the subject on screen, large, from the first frame, with no title card or fade from black.
 6. **Write the publishing plan** with [references/platforms.md](references/platforms.md).
 7. **Run the checker** and fix every ERROR. Read every REVIEW line. Names or numbers it reports as missing from the film each need a source.
 
@@ -61,21 +62,22 @@ If the user has real comments, retention graphs or search terms, use them to cho
 | Where someone was | An astronaut was at the White House that evening |
 | A test the viewer can try | Describe the thing you want as flatly as you can |
 
-## The formula: hook, question, surprise, answer, next
+## The formula: hook, question, surprise, answer
 
 Settle these before writing a line of script. If one is missing, the idea is not ready.
 
 | Part | Where | Job | Test |
 |---|---|---|---|
-| **Hook** | First sentence, about 6 to 15 words | The strange thing itself | Would a stranger stop for it? |
+| **Hook** | First sentence, about 5 to 12 words, over in 3 seconds | The subject itself, doing or being something strange | Would a stranger stop for it, and do they know what it is about? |
 | **Question** | In the hook, or straight after it | What the viewer now wants to know | Can you say it in one short sentence? |
 | **Surprise** | Around the middle | The "but": the detail that changes the question | Does it change what the viewer expected? |
-| **Answer** | Before the last line | What we know, and how sure we are | Would the viewer be content if they stopped here? |
-| **Next** | Last seconds, spoken or on screen | A different question, which the film answers | Is it a new question, not the same one held back? |
+| **Answer** | The last line | What we know, and how sure we are | Does the video stop within a second of it? |
 
 The question can be asked aloud or simply raised by the hook. "Marcus Aurelius never wrote this" already makes people ask what he did write.
 
 A Short answers one small question. A film answers one big question through several small ones. If the answer needs three steps, it belongs in the film.
+
+**The last line** is the payoff, a twist, or a line that leads naturally back to the first one, since the video plays again. Nothing after it: no thanks, no request, no summary.
 
 Keep the parts, but vary how they are told. Start at the end, hide the question in a picture, or finish on a quiet fact. A set that repeats one pattern looks mass-produced.
 
@@ -87,16 +89,18 @@ Keep the parts, but vary how they are told. Start at the end, hide the question 
 | Question | So what did he write? |
 | Surprise | "But there is a real line that says something close." |
 | Answer | The real quotation, and the gap between what happens and the story we tell about it |
-| Next | What else is in the real notebook? |
+| Last line | The real line itself, and then silence |
 
 **Hooks.** Start with the thing, a person doing something, or a flat statement that sounds wrong. Avoid greetings, "did you know", "imagine", dates and background.
 
 - **Weak:** "In January 1967, NASA was preparing for a test in Florida."
 - **Stronger:** "Thirty seconds before the fire was reported, something moved inside Apollo 1."
 
-**Pointers.** YouTube suggests a spoken and a visual prompt in the last five seconds. Name the question, not the channel: "The film shows why the door would not open." Skip the spoken one when it would spoil a strong last line, and use on-screen text instead. Never say "link below", because the same video also runs on Instagram.
+**Pointers.** Leave the spoken pointer out by default. Set the film as the related video, and put a few words on screen during the last line if the user wants them. YouTube does suggest a spoken prompt in the last five seconds for sending people to a film, but very few of the 40 popular Shorts we studied had one. If the user wants one, give the answer first, then name a different question: "The film shows why the door would not open." Never say "link below", because the same video also runs on Instagram.
 
-**Length.** The Lumenarrate voice runs at about 160 words per minute in short pieces. So 100 to 130 words is about 40 to 50 seconds. Stay under one minute unless the idea needs more.
+**Length and speed.** Aim for 20 to 45 seconds, and stop sooner if the answer is complete. A Lumenarrate Short runs at about 185 to 195 words per minute, so that is 60 to 140 words. Stay under one minute unless the idea needs more. A Short about a death can be slower and should be calm.
+
+**Hashtags.** Two or three that name the subject, or none. Not #viral, #trending or #fyp, and none for a subject the Short does not show.
 
 ## Output
 
@@ -117,15 +121,17 @@ Nobody was talking. But the commander's microphone was stuck on.
 
 ## Short 1. [Title]
 From: [film part]
+Pattern: [one of the five, or why none]
 Viewer: [who would stop for this, and what they already know]
 Question: [the one question this Short answers]
 Spoken hook: [exactly the first sentence]
 Screen hook: [up to 8 words, adds something new]
 Surprise: [the "but"]
 Answer: [what we know, and how sure]
-Points to: [the question the film answers]
-Spoken pointer: [the line, or none]
-End text: [YouTube: the film is on this channel / Instagram: the film is on YouTube]
+Last line: [exactly the last sentence]
+Points to: [the film's question, for the related video and the description]
+Spoken pointer: [none, or the line]
+End text: [none, or YouTube: the film is on this channel / Instagram: the film is on YouTube]
 First frame:
 Shots: [3 to 6 pictures, in order, one per idea]
 YouTube title:
@@ -133,7 +139,7 @@ YouTube description:
 Related video: [the film]
 Instagram caption: [first line must make sense alone]
 Cover text:
-Hashtags: [3 to 5 close ones, or none]
+Hashtags: [2 or 3 that name the subject, or none]
 AI or rights: [Instagram AI label: on for a realistic AI voice. YouTube label, credits, music]
 ```
 
@@ -143,6 +149,8 @@ Shots should suit the user's work. For documentaries that usually means animatio
 
 A table of the Shorts with length and the question each points to; facts that need a source; names to listen to; and the order you would publish, with a reason. Then ask whether to go on to the voice.
 
-If the video is made, it needs two endings: "the full film is on this channel" is wrong on Instagram. Everything else can be the same.
+After a week, compare the Shorts with each other and with the user's earlier ones on engaged views and average percentage watched. If one does far better, make another with the same pattern and a new fact, and consider a film on that subject.
 
-Lumenarrate makes wide video only. Vertical video needs the user's own vertical build, or an editor, so look for an earlier `Shorts/src` folder and say what you find.
+If the plan has end text, the video needs two endings: "the full film is on this channel" is wrong on Instagram. Without it, one file serves both.
+
+**Making the video.** Lumenarrate makes vertical 1080x1920 video: `lumen.py new FOLDER short`, then copy in `narration.txt` and `say.txt`. Each `# Part` becomes its own Short, with a subtitle file to upload beside it. If the user has an earlier `Shorts/src` folder with their own vertical build, ask which they want to use.
