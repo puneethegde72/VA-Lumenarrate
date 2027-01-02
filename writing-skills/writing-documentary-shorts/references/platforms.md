@@ -10,7 +10,8 @@ Checked on 30 December 2026. Policies change, so reopen a page before relying on
 - Signals YouTube names: how many chose to view, time and percentage watched, likes and surveys ([YouTube](https://support.google.com/youtube/answer/11914225?hl=en&co=YOUTUBE._YTVideoType%3Dshorts)).
 - Channels that mainly re-upload other people's videos lose reach. Commentary, distinctive editing and storytelling count as original ([YouTube](https://support.google.com/youtube/blog/470890423/prioritizing-original-content-on-shorts?hl=en)). Archive film needs the user's own narration and point.
 - Shorts-feed time does not count toward Partner Program watch hours ([YouTube](https://support.google.com/youtube/answer/72851?hl=en)).
-- Titles: up to 100 characters, plain, subject first. A custom thumbnail can be added ([YouTube](https://support.google.com/youtube/answer/72431)).
+- **Views are not watches.** Since 31 March 2025 every start and replay counts. Use engaged views in Analytics ([YouTube](https://support.google.com/youtube/answer/10059070?hl=en)).
+- Titles: up to 100 characters, plain, subject first. No "Part 1", no hashtags about other subjects. A custom thumbnail can be added ([YouTube](https://support.google.com/youtube/answer/72431)).
 
 ## Instagram Reels
 - **Label realistic AI, including the voice.** Instagram requires a label on photorealistic AI pictures and video, and on realistic-sounding AI audio ([Instagram Help](https://help.instagram.com/761121959519495)). A natural AI narrator fits that wording, so turn on "Add AI label" even when every picture is animated. Since 2 December 2026, unlabelled content of this kind cannot be recommended, and repeated cases can affect the whole profile. Instagram says the label itself carries no penalty ([Instagram](https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content)).
@@ -26,7 +27,7 @@ Checked on 30 December 2026. Policies change, so reopen a page before relying on
 |---|---|---|
 | Way to the film | Related video link | Words on screen, caption, profile link |
 | Text | Title of up to 100 characters | Caption: first line must work alone |
-| Last seconds | "Watch the film" with the link | "Full film on YouTube" |
+| Last seconds | The answer. The related video link does the pointing | The answer. "Full film on YouTube" on screen or in the caption, if wanted |
 | AI label | For realistic invented scenes. YouTube does not settle the case of a neutral AI narrator, so say it in the description | On for a realistic AI voice, and for realistic AI pictures |
 
 Keep words out of the bottom and right edges, where both apps place buttons and captions. Check on a phone.
