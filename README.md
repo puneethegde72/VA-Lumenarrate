@@ -43,11 +43,11 @@ python3 ~/.claude/skills/lumenarrate/lumen.py new my-video && cd my-video
 python3 ~/.claude/skills/lumenarrate/lumen.py voice 1 && python3 ~/.claude/skills/lumenarrate/lumen.py fit 1 && python3 ~/.claude/skills/lumenarrate/lumen.py render 1
 ```
 
-That makes a 33-second video in `my-video/out/`. For an example of the documentary look, use `lumen.py new my-video documentary`.
+That makes a 33-second video in `my-video/out/`. For an example of the documentary look, use `lumen.py new my-video documentary`. For a vertical Short or Reel, use `lumen.py new my-short short`.
 
 All commands are in [SKILL.md](SKILL.md), and the scenes and drawing tools are in [REFERENCE.md](REFERENCE.md).
 
-Part 1 of a new video starts speaking after one second. To change the wait for any part, edit `lead.txt` in the project folder. Projects made before this setting existed keep their timing.
+Part 1 of a new video starts speaking after one second. To change the wait for any part, edit `lead.txt` in the project folder. The speaking pace is in `format.txt`. Projects made before these settings existed keep their timing.
 
 ## Writing skills
 
@@ -70,7 +70,8 @@ The checkers use Python 3 and nothing else. The thumbnail checker also needs a M
 
 ## Limits
 
-- Output is always 1920x1080 at 30 fps. The Shorts skill writes scripts and plans. It does not make vertical video.
+- Output is 1920x1080, or 1080x1920 for Shorts and Reels, at 30 fps.
+- Video clips can be shown in a film, without their own sound.
 - English narration, in one built-in voice.
 
 ## Licence
